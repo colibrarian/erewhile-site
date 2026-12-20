@@ -315,7 +315,7 @@
       var v = pinValue(), btn = e.target.querySelector('button');
       if (v.length < 6 || btn.disabled) { boxes[v.length < 6 ? v.length : 5].focus(); return; }
       btn.disabled = true; $('gateMsg').textContent = '';
-      post({ action: 'check', code: v }).then(function(r){
+      post({ action: 'check', code: v, type: type }).then(function(r){
         if (r.ok) { code = v; pin.classList.add('ok'); setTimeout(function(){ $('gate').hidden = true; $('brief').hidden = false; renderBrief(); scrollTo(0, 0); }, 450); }
         else {
           $('gateMsg').textContent = tr(r.status === 403 ? UI.badCode : UI.netErr);
