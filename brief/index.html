@@ -158,19 +158,25 @@
       { slug: 'razalija', img: '1.jpg', name: 'Razalija', tag: ['Flower shop', 'Ziedu veikals', 'Цветочный магазин'] }
     ];
     var qs = new URLSearchParams(location.search);
+    // Brief type from ?type=. Briefs marked hidden (made for one client) open only by their link
+    // and never appear in the type picker.
+    var all = Object.keys(window.BRIEFS);
+    var types = all.filter(function(t){ return !window.BRIEFS[t].hidden; });
+    var type = all.indexOf(qs.get('type')) >= 0 ? qs.get('type') : types[0];
+    if (window.BRIEFS[type].hidden) types = [type];
+    var fixedLang = window.BRIEFS[type].lang || null;
     // Language: ?lang= in the link, else the language of the site page the visitor came from,
     // else the language they picked here before, else English.
     var saved = null; try { saved = localStorage.getItem('ew-brief-lang'); } catch(e){}
     var fromSite = null;
     try { var ref = new URL(document.referrer); if (ref.host === location.host) { var m = ref.pathname.match(/^\/(lv|ru)(\/|$)/); fromSite = m ? m[1] : 'en'; } } catch(e){}
-    var lang = [qs.get('lang'), fromSite, saved].filter(function(l){ return LANGS.indexOf(l) >= 0; })[0] || 'en';
-    try { localStorage.setItem('ew-brief-lang', lang); } catch(e){}
-    var types = Object.keys(window.BRIEFS);
-    var type = types.indexOf(qs.get('type')) >= 0 ? qs.get('type') : types[0];
+    var lang = fixedLang || [qs.get('lang'), fromSite, saved].filter(function(l){ return LANGS.indexOf(l) >= 0; })[0] || 'en';
+    if (!fixedLang) try { localStorage.setItem('ew-brief-lang', lang); } catch(e){}
     var code = '';
     var $ = function(id){ return document.getElementById(id); };
     var li = function(){ return LANGS.indexOf(lang); };
     var tr = function(arr){ return arr[li()] || arr[0]; };
+    var ui = function(k){ var o = window.BRIEFS[type].ui; return tr((o && o[k]) || UI[k]); };
     var store = { get: function(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
                   set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
                   del: function(k){ try { localStorage.removeItem(k); } catch(e){} } };
@@ -180,13 +186,14 @@
 
     function renderUI(){
       document.documentElement.lang = lang;
-      document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = tr(UI[el.dataset.t]); });
+      document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = ui(el.dataset.t); });
       document.querySelectorAll('[data-ph]').forEach(function(el){ el.placeholder = tr(UI[el.dataset.ph]); });
       var pre = lang === 'en' ? '' : '/' + lang;
       $('home').href = pre + '/'; $('allWorks').href = pre + '/portfolio/'; $('doneWorks').href = pre + '/portfolio/';
       $('works').innerHTML = WORKS.map(function(w){
         return '<a class="work" target="_blank" href="' + pre + '/portfolio/' + w.slug + '/"><img src="' + IMG + w.img + '?tr=w-700" alt="' + w.name + '" loading="lazy"><div><b>' + w.name + '</b><small>' + tr(w.tag) + '</small></div></a>';
       }).join('');
+      $('langs').hidden = !!fixedLang;
       $('langs').innerHTML = LANGS.map(function(l){ return '<button type="button" data-l="' + l + '" class="' + (l === lang ? 'on' : '') + '">' + l.toUpperCase() + '</button>'; }).join('');
     }
 
