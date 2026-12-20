@@ -337,7 +337,7 @@
       if (miss.length) { $('sendMsg').textContent = tr(UI.fill); document.querySelector('[data-q="' + miss[0] + '"]').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       var btn = $('send'); btn.disabled = true; btn.textContent = tr(UI.sending); $('sendMsg').textContent = '';
       post({ action: 'submit', code: code, type: type, typeTitle: window.BRIEFS[type].title[RU], lang: lang,
-             name: v.name, brand: v.brand || '', email: v.email, text: report(v) }).then(function(r){
+             name: v.name || window.BRIEFS[type].client || '', brand: v.brand || '', email: v.email || '', text: report(v) }).then(function(r){
         if (r.ok) { store.del(draftKey()); $('brief').hidden = true; $('done').hidden = false; scrollTo(0, 0); try { umami.track('Brief sent'); } catch(e){} }
         else $('sendMsg').textContent = tr(r.status === 403 ? UI.badCode : UI.sendErr);
       }).catch(function(){ $('sendMsg').textContent = tr(UI.sendErr); }).then(function(){ btn.disabled = false; btn.textContent = tr(UI.send); });
