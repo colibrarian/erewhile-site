@@ -150,7 +150,7 @@
       doneWorks: ['See our portfolio', 'Apskatīt mūsu portfolio', 'Посмотреть наше портфолио'],
       doneText: ['We’ll read your answers and get back to you to talk through the details.', 'Mēs iepazīsimies ar jūsu atbildēm un sazināsimies, lai pārrunātu detaļas.', 'Мы прочитаем ваши ответы и свяжемся с вами, чтобы обсудить детали.']
     };
-    var LANGS = ['en', 'lv', 'ru'], RU = 2;
+    var LANGS = ['en', 'lv', 'ru'], ALL = LANGS, RU = 2;
     var IMG = 'https://ik.imagekit.io/erewhile/erewhile/portfolio/';
     var WORKS = [
       { slug: 'outland', img: 'om%20pic.jpg', name: 'Outland Miniatures', tag: ['Miniature figures', 'Miniatūras figūriņas', 'Миниатюрные фигурки'] },
@@ -165,16 +165,17 @@
     var type = all.indexOf(qs.get('type')) >= 0 ? qs.get('type') : types[0];
     if (window.BRIEFS[type].hidden) types = [type];
     var fixedLang = window.BRIEFS[type].lang || null;
+    if (window.BRIEFS[type].langs) LANGS = window.BRIEFS[type].langs;
     // Language: ?lang= in the link, else the language of the site page the visitor came from,
     // else the language they picked here before, else English.
     var saved = null; try { saved = localStorage.getItem('ew-brief-lang'); } catch(e){}
     var fromSite = null;
     try { var ref = new URL(document.referrer); if (ref.host === location.host) { var m = ref.pathname.match(/^\/(lv|ru)(\/|$)/); fromSite = m ? m[1] : 'en'; } } catch(e){}
-    var lang = fixedLang || [qs.get('lang'), fromSite, saved].filter(function(l){ return LANGS.indexOf(l) >= 0; })[0] || 'en';
+    var lang = fixedLang || [qs.get('lang'), fromSite, saved].filter(function(l){ return LANGS.indexOf(l) >= 0; })[0] || LANGS[0];
     if (!fixedLang) try { localStorage.setItem('ew-brief-lang', lang); } catch(e){}
     var code = '';
     var $ = function(id){ return document.getElementById(id); };
-    var li = function(){ return LANGS.indexOf(lang); };
+    var li = function(){ return ALL.indexOf(lang); };
     var tr = function(arr){ return arr[li()] || arr[0]; };
     var ui = function(k){ var o = window.BRIEFS[type].ui; return tr((o && o[k]) || UI[k]); };
     var store = { get: function(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
@@ -314,7 +315,7 @@
       var v = pinValue(), btn = e.target.querySelector('button');
       if (v.length < 6 || btn.disabled) { boxes[v.length < 6 ? v.length : 5].focus(); return; }
       btn.disabled = true; $('gateMsg').textContent = '';
-      post({ action: 'check', code: v }).then(function(r){
+      post({ action: 'check', code: v, type: type }).then(function(r){
         if (r.ok) { code = v; pin.classList.add('ok'); setTimeout(function(){ $('gate').hidden = true; $('brief').hidden = false; renderBrief(); scrollTo(0, 0); }, 450); }
         else {
           $('gateMsg').textContent = tr(r.status === 403 ? UI.badCode : UI.netErr);

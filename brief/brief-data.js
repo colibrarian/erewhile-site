@@ -91,10 +91,10 @@ window.BRIEFS = {
     ],
   },
 
-  /* Client promotion brief. Russian only, opened by link: /brief/?type=promo.
+  /* Client promotion brief. Russian only, opened by link: /brief/?type=2458.
      hidden: not shown in the type picker. ui: page texts; gate texts stay neutral, with no client details
      before the code is entered. client: the name the emailed brief is filed under (no contacts section). */
-  promo: (function(){
+  '2458': (function(){
     var R = function(s){ return [s, s, s]; };
     var O = function(list){ return list.map(R); };
     return {
@@ -186,6 +186,15 @@ window.BRIEFS = {
             o: O(['Почти нисколько', 'Около часа', '2–3 часа', 'Больше']) },
           { id: 'fears', type: 'textarea', l: R('Что вас больше всего смущает в идее платного продвижения?') },
         ]},
+        { t: R('Совместные планы с Алвисом'), q: [
+          { id: 'partner_pay', type: 'radio', l: R('Планируете ли вы и дальше оплачивать продвижение Алвиса?'),
+            o: O(['Да, полностью', 'Частично, вместе с ним', 'Пока не знаю']) },
+          { id: 'partner_budget', type: 'radio', l: R('Сколько в месяц вы готовы выделить на рекламу для Алвиса на первый тест?'),
+            h: R('Сумма без оплаты нашей работы.'),
+            o: O(['До 100 €', '100–300 €', '300–500 €', 'Больше 500 €', 'Хочу сначала увидеть предложение']) },
+          { id: 'partner_goal', type: 'textarea', l: R('Какой результат для Алвиса через 1–2 месяца вы сочли бы успехом?') },
+          { id: 'partner_plans', type: 'textarea', l: R('Какие у вас общие планы? Например, общий центр, совместная реклама, взаимные рекомендации клиентов.') },
+        ]},
         { t: R('Статьи, LinkedIn и доверие'), q: [
           { id: 'linkedin', type: 'radio', l: R('Профиль в LinkedIn'),
             o: O(['Есть и веду', 'Есть, но не веду', 'Нет']) },
@@ -204,6 +213,96 @@ window.BRIEFS = {
             o: O(['Пишем мы, вы или ассистент утверждаете', 'Пишете вы или ассистент, мы публикуем и оформляем', 'Обсудим']) },
           { id: 'limits', type: 'textarea', l: R('Есть ли ограничения по рекламе в рамках вашего этического кодекса? Темы или слова, которых не должно быть?') },
           { id: 'notes', type: 'textarea', l: R('Что ещё нам стоит знать?') },
+        ]},
+      ]
+    };
+  })(),
+
+  /* Second client promotion brief (massage therapist, Riga). Latvian and Russian, opened by link: /brief/?type=2459.
+     langs: only these languages in the switcher, the first is the default. Gate texts stay neutral. */
+  '2459': (function(){
+    var L = function(lv, ru){ return [lv, lv, ru]; };
+    var O = function(list){ return list.map(function(p){ return L(p[0], p[1]); }); };
+    return {
+      hidden: true, langs: ['lv', 'ru'], client: 'Alvis Meiers',
+      title: L('Brīfs reklāmai · Alvis Meiers', 'Бриф на продвижение · Алвис Мейерс'),
+      ui: {
+        eyebrow: L('Erewhile Digital · Brīfs', 'Erewhile Digital · Бриф'),
+        gateTitle: L('Izplānosim reklāmu kopā', 'Давайте спланируем продвижение'),
+        about: L('Erewhile Digital veido mājaslapas un palīdz uzņēmumiem atrast klientus. Šis brīfs palīdzēs mums sastādīt reklāmas plānu tieši jūsu vajadzībām.', 'Erewhile Digital делает сайты и помогает бизнесу находить клиентов. Этот бриф поможет нам составить план продвижения под ваши задачи.'),
+        briefLead: L('Atbildiet uz to, ko zināt. Ja par kaut ko neesat pārliecināts, izlaidiet to, un mēs to pārrunāsim kopā. Tas aizņems apmēram 15 minūtes.', 'Ответьте на то, что знаете. Если в чём-то не уверены, пропустите, мы обсудим это вместе. Это займёт примерно 15 минут.'),
+        worksTitle: L('Mūsu projekti', 'Наши проекты'),
+        doneText: L('Mēs izlasīsim jūsu atbildes un atsūtīsim reklāmas plānu pirmajiem 1–2 mēnešiem, kā arī attīstības iespējas pusgadam.', 'Мы прочитаем ваши ответы и пришлём план продвижения на первые 1–2 месяца, а к нему перспективы развития на полгода.')
+      },
+      sections: [
+        { t: L('Prakse un noslodze', 'Практика и загрузка'), q: [
+          { id: 'now', type: 'text', l: L('Cik klientu jums vidēji ir nedēļā tagad?', 'Сколько клиентов у вас сейчас в среднем в неделю?') },
+          { id: 'goal', type: 'text', req: true, l: L('Cik klientu nedēļā jūs vēlētos pēc 3 mēnešiem?', 'Сколько клиентов в неделю вы хотели бы видеть через 3 месяца?') },
+          { id: 'slots', type: 'textarea', l: L('Kurās dienās un stundās jums tagad ir brīvi laiki?', 'В какие дни и часы у вас сейчас есть свободные окна?') },
+          { id: 'returning', type: 'radio', l: L('Cik bieži klienti atgriežas?', 'Как часто клиенты возвращаются?'),
+            o: O([['Parasti viena reize', 'Обычно один раз'], ['Nāk uz kursu', 'Приходят на курс'], ['Nāk regulāri, mēnešiem', 'Ходят регулярно, месяцами'], ['Dažādi', 'По-разному']]) },
+          { id: 'booking', type: 'check', other: true, l: L('Kā klienti pierakstās tagad?', 'Как клиенты записываются сейчас?'),
+            o: O([['WhatsApp', 'WhatsApp'], ['Zvans', 'Звонок'], ['E-pasts', 'Email']]) },
+          { id: 'calendar', type: 'radio', l: L('Vai vēlaties tiešsaistes kalendāru mājaslapā, kur klients pats izvēlas brīvu laiku un pierakstās?', 'Хотели бы вы онлайн-календарь на сайте, где клиент сам выбирает свободное время и записывается?'),
+            h: L('Tas izskatās profesionālāk, un klientam nav jāgaida atbilde WhatsApp.', 'Так запись выглядит профессиональнее, и клиенту не нужно ждать ответа в WhatsApp.'),
+            o: O([['Jā', 'Да'], ['Nē, paliek pieraksts pa WhatsApp', 'Нет, оставим запись через WhatsApp'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'invoices', type: 'radio', l: L('Ja pieslēgsim kalendāru, vai vajag automātiski sūtīt klientiem rēķinus pēc pieraksta?', 'Если подключим календарь, нужна ли автоматическая отправка счетов (инвойсов) клиентам после записи?'),
+            o: O([['Jā', 'Да'], ['Nē', 'Нет'], ['Pārrunāsim', 'Обсудим']]) },
+        ]},
+        { t: L('Klienti un problēmas', 'Клиенты и запросы'), q: [
+          { id: 'who', type: 'textarea', l: L('Kas ir jūsu tipiskais klients?', 'Кто ваш типичный клиент?'), h: L('Vecums, nodarbošanās, kur dzīvo.', 'Возраст, чем занимается, где живёт.') },
+          { id: 'top', type: 'check', other: true, l: L('Ar ko pie jums nāk visbiežāk?', 'С чем к вам приходят чаще всего?'),
+            o: O([['Muguras sāpes', 'Боли в спине'], ['Kakla un plecu sāpes', 'Боли в шее и плечах'], ['Galvassāpes', 'Головные боли'], ['Sporta traumas', 'Спортивные травмы'], ['Atjaunošanās pēc operācijas', 'Восстановление после операции'], ['Hroniskas sāpes', 'Хронические боли'], ['Stress un nogurums', 'Стресс и усталость'], ['Bērni (MANNEA)', 'Дети (MANNEA)']]) },
+          { id: 'focus', type: 'check', other: true, req: true, l: L('Kuras procedūras vēlaties reklamēt vispirms?', 'Какие процедуры вы хотите продвигать в первую очередь?'),
+            o: O([['Muguras terapija', 'Терапия спины'], ['Saistaudu masāža', 'Массаж соединительной ткани'], ['Klasiskā masāža', 'Классический массаж'], ['MANNEA terapija', 'MANNEA терапия'], ['Procedūru kurss', 'Курс процедур'], ['Dāvanu kartes', 'Подарочные карты']]) },
+          { id: 'words', type: 'textarea', l: L('Kādiem vārdiem klienti apraksta savu problēmu, kad raksta vai zvana pirmo reizi?', 'Какими словами клиенты описывают свою проблему, когда пишут или звонят в первый раз?'), h: L('Tieši šos vārdus cilvēki raksta Google meklētājā.', 'Именно эти слова люди вводят в поиск Google.') },
+          { id: 'why', type: 'textarea', l: L('Kāpēc klienti izvēlas tieši jūs?', 'Почему клиенты выбирают именно вас?') },
+          { id: 'not', type: 'textarea', l: L('Ar ko jūs nestrādājat vai negribat strādāt?', 'С чем вы не работаете или не хотите работать?') },
+        ]},
+        { t: L('Pieņemšanas vieta', 'Место приёма'), q: [
+          { id: 'place', type: 'radio', other: true, req: true, l: L('Kur jūs pieņemat klientus?', 'Где вы принимаете клиентов?'),
+            o: O([['Savā kabinetā', 'В своём кабинете'], ['Īrēju kabinetu salonā vai klīnikā', 'Арендую кабинет в салоне или клинике'], ['Braucu pie klientiem', 'Выезжаю к клиентам']]) },
+          { id: 'area', type: 'text', l: L('Kurā Rīgas rajonā?', 'В каком районе Риги?') },
+          { id: 'address', type: 'radio', l: L('Vai adresi var rādīt Google Kartēs un mājaslapā?', 'Можно ли показывать адрес на Google Картах и на сайте?'),
+            h: L('Google Kartes ir galvenais veids, kā cilvēki atrod masieri tuvumā. Profilu Kartēs var izveidot tikai ar reālu adresi, ko Google pārbauda.', 'Через Google Карты люди чаще всего ищут массажиста рядом. Профиль на Картах можно сделать только с реальным адресом, который Google проверяет.'),
+            o: O([['Jā', 'Да'], ['Tikai pēc pieraksta, ne publiski', 'Только после записи, не публично'], ['Nē', 'Нет'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'hours', type: 'textarea', l: L('Darba dienas un laiks', 'Дни и часы работы') },
+        ]},
+        { t: L('Valodas', 'Языки'), q: [
+          { id: 'lang_split', type: 'text', l: L('Aptuveni cik klientu ir latviski runājoši un cik krieviski runājoši?', 'Примерно сколько клиентов говорят по-латышски, а сколько по-русски?') },
+          { id: 'lang_content', type: 'check', l: L('Kādās valodās jūs esat gatavs publicēt ierakstus un atbildēt uz atsauksmēm?', 'На каких языках вы готовы публиковать посты и отвечать на отзывы?'),
+            o: O([['Latviešu', 'Латышский'], ['Krievu', 'Русский']]) },
+        ]},
+        { t: L('No kurienes klienti nāk tagad', 'Откуда приходят клиенты сейчас'), q: [
+          { id: 'sources', type: 'check', other: true, l: L('No kurienes atnāca jūsu pēdējie 5–10 klienti?', 'Откуда пришли ваши последние 5–10 клиентов?'),
+            o: O([['Paziņu ieteikums', 'Рекомендации знакомых'], ['Ārsti vai citi speciālisti', 'Врачи или другие специалисты'], ['Google meklētājs', 'Поиск Google'], ['Google Kartes', 'Google Карты'], ['Sociālie tīkli', 'Соцсети'], ['Dāvanu kartes', 'Подарочные карты']]) },
+          { id: 'reviews_ask', type: 'radio', l: L('Vai varat palūgt apmierinātiem klientiem atstāt atsauksmi Google?', 'Можете ли вы попросить довольных клиентов оставить отзыв в Google?'),
+            o: O([['Jā', 'Да'], ['Nē', 'Нет'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'partners', type: 'textarea', l: L('Kas varētu jūs ieteikt klientiem? Piemēram, ārsti, treneri, sporta klubi, citi speciālisti.', 'Кто мог бы рекомендовать вас клиентам? Например, врачи, тренеры, спортклубы, другие специалисты.') },
+          { id: 'ads_before', type: 'textarea', l: L('Jūs jau esat mēģinājis reklāmu sociālajos tīklos. Cik iztērējāt, cik ilgā laikā un kāda bija atsaucība?', 'Вы уже пробовали рекламу в соцсетях. Сколько вы потратили, за какой период и какой был отклик?'),
+            h: L('Vai bija reāli pieraksti vai tikai “patīk”?', 'Были ли реальные заявки или только лайки?') },
+        ]},
+        { t: L('Mērķi', 'Цели'), q: [
+          { id: 'decisions', type: 'radio', l: L('Kas pieņem lēmumus par reklāmu un tās budžetu?', 'Кто принимает решения по продвижению и бюджету на него?'),
+            o: O([['Es pats', 'Я сам'], ['Kopā ar partneri', 'Вместе с партнёром'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'success', type: 'textarea', l: L('Kādu rezultātu pēc mēneša jūs uzskatītu par veiksmīgu?', 'Какой результат через месяц вы сочли бы успехом?'), h: L('Piemēram: 10 jauni pieraksti, 3 klienti uz kursu.', 'Например: 10 новых записей, 3 клиента на курс.') },
+        ]},
+        { t: L('Saturs un uzticēšanās', 'Контент и доверие'), q: [
+          { id: 'real_content', type: 'radio', l: L('Daļa vizuāļu jūsu Instagram ir veidoti ar mākslīgo intelektu, un tiem ir AI atzīme. Vai esat gatavs veidot vairāk reāla satura: foto un video no kabineta, īsus video, kur stāstāt pats?', 'Часть визуалов в вашем Instagram сделана с помощью искусственного интеллекта, и на них стоит метка AI. Готовы ли вы делать больше реального контента: фото и видео из кабинета, короткие видео, где вы рассказываете сами?'),
+            h: L('Reāli kadri rada vairāk uzticības klientiem, un Google un sociālie tīkli tos rāda biežāk nekā ar AI veidotus attēlus.', 'Живые кадры вызывают больше доверия у клиентов, а Google и соцсети показывают их охотнее, чем картинки, созданные ИИ.'),
+            o: O([['Jā', 'Да'], ['Jā, ja būs skaidra instrukcija', 'Да, если будет понятная инструкция'], ['Drīzāk nē', 'Скорее нет'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'video_reviews', type: 'radio', l: L('Jums ir klientu video atsauksmes. Vai tās var izmantot mājaslapā un reklāmā?', 'У вас есть видеоотзывы клиентов. Можно ли использовать их на сайте и в рекламе?'),
+            o: O([['Jā', 'Да'], ['Nē', 'Нет'], ['Jāpajautā klientiem', 'Нужно спросить клиентов']]) },
+          { id: 'filming', type: 'radio', other: true, l: L('Kā jums būtu ērtāk veidot video turpmāk?', 'Как вам удобнее снимать видео дальше?'),
+            h: L('Video, kur speciālists runā pats, rada visvairāk uzticības: cilvēks jau iepriekš redz, pie kā viņš nāks.', 'Видео, где специалист говорит сам, вызывают больше всего доверия: человек заранее видит, к кому идёт.'),
+            o: O([['Filmēšu pats, ja būs skaidra instrukcija', 'Буду снимать сам, если будет понятная инструкция'], ['Ir cilvēks, kas var periodiski atnākt un filmēt', 'Есть человек, который может периодически приходить и снимать'], ['Kombinēti: pats un ar palīgu', 'Комбинированно: сам и с помощником']]) },
+          { id: 'guide', type: 'radio', l: L('Vai jums noderētu īss ceļvedis: kā filmēt sevi ar telefonu, kā runāt kamerā, par ko stāstīt?', 'Пригодился бы вам короткий гайд: как снимать себя на телефон, как держаться в кадре, о чём рассказывать?'),
+            o: O([['Jā', 'Да'], ['Nē, man jau sanāk', 'Нет, у меня уже получается'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'questions', type: 'textarea', l: L('Kādus jautājumus klienti jums uzdod visbiežāk?', 'Какие вопросы клиенты задают вам чаще всего?'), h: L('No tiem sanāk labākās tēmas rakstiem.', 'Из них получаются лучшие темы для статей.') },
+          { id: 'articles', type: 'radio', other: true, l: L('Kā jums ērtāk strādāt ar tekstiem?', 'Как вам удобнее работать с текстами?'),
+            o: O([['Rakstām mēs, jūs apstiprināt', 'Пишем мы, вы утверждаете'], ['Varat publicēt bez manas apstiprināšanas', 'Можно публиковать без моего утверждения'], ['Pārrunāsim', 'Обсудим']]) },
+          { id: 'limits', type: 'textarea', l: L('Vai ir tēmas vai vārdi, kurus nevēlaties redzēt reklāmā?', 'Есть ли темы или слова, которых вы не хотите видеть в рекламе?') },
+          { id: 'notes', type: 'textarea', l: L('Kas vēl mums būtu jāzina?', 'Что ещё нам стоит знать?') },
         ]},
       ]
     };
