@@ -91,28 +91,24 @@ window.BRIEFS = {
     ],
   },
 
-  /* Promotion brief for Lana Monsef (psychotherapist, Riga, London, online). Russian only, opened by link:
-     /brief/?type=lana. hidden: not shown in the type picker of other briefs. ui: page texts for this brief. */
-  lana: (function(){
+  /* Client promotion brief. Russian only, opened by link: /brief/?type=promo.
+     hidden: not shown in the type picker. ui: page texts; gate texts stay neutral, with no client details
+     before the code is entered. client: the name the emailed brief is filed under (no contacts section). */
+  promo: (function(){
     var R = function(s){ return [s, s, s]; };
     var O = function(list){ return list.map(R); };
     return {
-      hidden: true, lang: 'ru',
+      hidden: true, lang: 'ru', client: 'Лана Монсеф',
       title: R('Бриф на продвижение · Лана Монсеф'),
       ui: {
-        eyebrow: R('Erewhile Digital · Бриф на продвижение'),
-        gateTitle: R('Лана, давайте спланируем продвижение вашей практики'),
-        about: R('Erewhile Digital делает сайты и помогает специалистам находить клиентов в Балтии и по всей Европе. Этот бриф поможет нам составить план продвижения именно под вашу практику: в Риге, в Лондоне и онлайн.'),
+        eyebrow: R('Erewhile Digital · Бриф'),
+        gateTitle: R('Давайте спланируем продвижение'),
+        about: R('Erewhile Digital делает сайты и помогает бизнесу находить клиентов. Этот бриф поможет нам составить план продвижения под ваши задачи.'),
         briefLead: R('Ответьте на то, что знаете. Если в чём-то не уверены, пропустите, мы обсудим это вместе. Это займёт примерно 15–20 минут.'),
         worksTitle: R('Наши проекты'),
         doneText: R('Мы прочитаем ваши ответы и пришлём план продвижения на первые 1–2 месяца, а к нему перспективы развития на полгода.')
       },
       sections: [
-        { t: R('Контакты'), q: [
-          { id: 'name', type: 'text', req: true, l: R('Ваше имя') },
-          { id: 'email', type: 'email', req: true, l: R('Email') },
-          { id: 'phone', type: 'tel', l: R('Телефон или WhatsApp') },
-        ]},
         { t: R('Практика и загрузка'), q: [
           { id: 'now', type: 'text', l: R('Сколько клиентов у вас сейчас в среднем в неделю?') },
           { id: 'goal', type: 'text', req: true, l: R('Сколько клиентов в неделю вы хотели бы видеть через 3 месяца?') },
