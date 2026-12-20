@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Piedāvājums — Erewhile Digital</title>
+  <meta name="robots" content="noindex,nofollow"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/da4ctmwz5/image/upload/v1770636900/apple-touch-icon_xewslz.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://res.cloudinary.com/da4ctmwz5/image/upload/v1770636904/favicon-32x32_zujayz.png">
+  <link rel="icon" href="https://res.cloudinary.com/da4ctmwz5/image/upload/v1770636907/favicon_u65czo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#0a0a0a;--muted:rgba(10,10,10,0.55);--teal:#0D3E3E;--teal-dim:rgba(13,62,62,0.07);--bg:#f7f7f5;--line:rgba(10,10,10,0.1);--err:#8a1f11}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:'Montserrat',system-ui,sans-serif;font-size:15px;line-height:1.6}
+    header{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:0 auto;padding:22px 16px}
+    .logo{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;letter-spacing:.01em;transition:opacity .2s}
+    .logo:hover{opacity:.7}
+    .logo img{height:24px;width:auto;display:block}
+    main{max-width:760px;margin:0 auto;padding:12px 16px 80px}
+    .eyebrow{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+    h1{font-size:clamp(30px,6vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1.05}
+    .lead{margin-top:14px;color:var(--muted);max-width:560px}
+    .btn{display:inline-block;font:inherit;font-weight:600;font-size:14px;padding:13px 26px;border-radius:100px;border:0;background:var(--teal);color:#fff;cursor:pointer}
+    .btn:disabled{opacity:.6;cursor:wait}
+    .btn:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+    .gate{max-width:620px;padding-top:24px}
+    .row{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:22px}
+    .pin{display:flex;gap:10px}
+    .pin input{width:56px;height:68px;text-align:center;font:inherit;font-size:28px;font-weight:800;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;caret-color:var(--teal);transition:border-color .2s,background .2s,color .2s,transform .2s}
+    .pin input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-dim)}
+    .pin input.filled{background:var(--teal);border-color:var(--teal);color:#fff;animation:pop .25s ease}
+    .pin input:nth-child(3){margin-right:12px}
+    .pin.bad input{border-color:var(--err);animation:shake .4s ease}
+    .pin.ok input{background:var(--teal);color:#fff}
+    .msg{margin-top:14px;color:var(--err);font-size:14px;min-height:1.4em}
+    @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    @media (prefers-reduced-motion:reduce){.pin input{animation:none !important;transition:none}}
+    @media (max-width:520px){.pin{gap:6px}.pin input{width:calc((100vw - 32px - 42px) / 6);max-width:52px;height:60px;font-size:24px}}
+  </style>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="05637fa8-68fc-4678-9073-128758979e4b"></script>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/"><img src="https://ik.imagekit.io/erewhile/erewhile/logo%20erewhile.png?updatedAt=1777367873874&tr=h-64" alt="Erewhile Digital"><span>erewhile.digital</span></a>
+  </header>
+  <main>
+    <section class="gate">
+      <p class="eyebrow">Piedāvājums</p>
+      <h1>Jūsu piedāvājums</h1>
+      <p class="lead">Ievadiet 6 ciparu kodu, ko saņēmāt no Erewhile Digital, lai atvērtu piedāvājumu.</p>
+      <form id="gateForm" class="row" autocomplete="off">
+        <div class="pin" id="pin"></div>
+        <button class="btn" type="submit">Atvērt</button>
+      </form>
+      <p class="msg" id="gateMsg" role="alert"></p>
+    </section>
+  </main>
+  <script>
+  {
+    const $ = id => document.getElementById(id);
+    const pin = $('pin');
+    pin.innerHTML = [0,1,2,3,4,5].map(i => '<input inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="' + (i ? 'off' : 'one-time-code') + '" aria-label="Cipars ' + (i + 1) + '">').join('');
+    const boxes = [...pin.querySelectorAll('input')];
+    const pinValue = () => boxes.map(b => b.value).join('');
+    function setDigits(start, digits){
+      digits.split('').forEach((d, k) => { const b = boxes[start + k]; if (b) { b.value = d; b.classList.add('filled'); } });
+      boxes[Math.min(start + digits.length, 5)].focus();
+      if (pinValue().length === 6) $('gateForm').requestSubmit();
+    }
+    boxes.forEach((b, i) => {
+      b.addEventListener('input', () => {
+        const d = b.value.replace(/\D/g, ''); b.value = ''; b.classList.remove('filled');
+        pin.classList.remove('bad'); $('gateMsg').textContent = '';
+        if (d) setDigits(i, d.slice(0, 6 - i));
+      });
+      b.addEventListener('keydown', e => {
+        if (e.key === 'Backspace' && !b.value && i) { boxes[i - 1].value = ''; boxes[i - 1].classList.remove('filled'); boxes[i - 1].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowLeft' && i) boxes[i - 1].focus();
+        if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus();
+      });
+      b.addEventListener('paste', e => {
+        const d = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+        if (d) { e.preventDefault(); boxes.forEach(x => { x.value = ''; x.classList.remove('filled'); }); setDigits(0, d); }
+      });
+      b.addEventListener('focus', () => b.select());
+    });
+    boxes[0].focus();
+
+    $('gateForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = pinValue(), btn = e.target.querySelector('button');
+      if (v.length < 6 || btn.disabled) { boxes[v.length < 6 ? v.length : 5].focus(); return; }
+      btn.disabled = true; $('gateMsg').textContent = '';
+      fetch('/api/offer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: v }) })
+        .then(r => r.json().catch(() => ({})).then(d => ({ status: r.status, d })))
+        .then(({ status, d }) => {
+          if (status === 200 && d.html) {
+            pin.classList.add('ok');
+            setTimeout(() => { document.open(); document.write(d.html); document.close(); scrollTo(0, 0); }, 400);
+            return;
+          }
+          $('gateMsg').textContent = status === 403 ? 'Kods nav pareizs. Pārbaudiet un mēģiniet vēlreiz.' : 'Neizdevās savienoties. Mēģiniet vēlreiz.';
+          pin.classList.add('bad');
+          setTimeout(() => { boxes.forEach(x => { x.value = ''; x.classList.remove('filled'); }); boxes[0].focus(); }, 400);
+        })
+        .catch(() => { $('gateMsg').textContent = 'Neizdevās savienoties. Mēģiniet vēlreiz.'; })
+        .then(() => { btn.disabled = false; });
+    });
+  }
+  </script>
+</body>
+</html>
