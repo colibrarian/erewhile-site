@@ -1,0 +1,856 @@
+<!DOCTYPE html><html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Piedāvājums EliSynTea — Erewhile Digital</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: стиль сайта Erewhile Digital (off-white, тёмный бирюзовый, Montserrat 800). Цифровой объект во весь экран в тёмной карточке с сеткой, дальше блоки "метка слева, текст справа". */
+:root{
+  --bg:#f7f7f5; --card:#ffffff; --ink:#0a0a0a; --ink2:#2a2a2a; --muted:#6b6f6e;
+  --line:rgba(10,10,10,.08); --teal:#0D3E3E; --teal-deep:#072828; --teal-light:#6FB7B4; --soft:#6FB7B4;
+  --teal-line:rgba(13,62,62,.22); --teal-dim:rgba(13,62,62,.07);
+  --warm:#F2A65A; --alarm:#FF6B5B; --ok:#1F8A5B;
+  --font:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.65 var(--font);margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.6vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h1 span,h2 span{color:var(--teal)}
+h2{font-size:clamp(24px,3vw,38px);line-height:1.12;letter-spacing:-.03em;font-weight:800}
+h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.label{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.mono{font-family:var(--mono)}
+.lede{color:var(--muted);font-size:clamp(15px,1.4vw,17px);max-width:56ch}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(247,247,245,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.hdr{height:64px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:800;font-size:14px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand small{font-weight:500;color:var(--muted);margin-left:8px;font-size:12px}
+nav{display:flex;gap:20px;margin-left:auto;font-size:13px;color:var(--muted)}
+nav a{text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:100px;font:600 13.5px var(--font);padding:12px 22px;border:1px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .2s var(--ease),background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.seg button:focus-visible,.zones button:focus-visible,.hot:focus-visible{outline:2px solid var(--teal-light);outline-offset:2px}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-deep)}
+.btn-ghost{border-color:var(--teal-line);color:var(--teal);background:var(--teal-dim)}
+.btn-sm{padding:9px 16px;font-size:12.5px}
+.langsw{display:inline-flex;padding:3px;border-radius:100px;border:1px solid var(--line);background:var(--card);margin-left:auto}
+.langsw button{font:700 12px var(--font);letter-spacing:.06em;border:0;background:transparent;color:var(--muted);border-radius:100px;padding:6px 11px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--teal);color:#fff}
+.langsw button:focus-visible{outline:2px solid var(--teal-light);outline-offset:2px}
+nav+.langsw{margin-left:0}
+@media(max-width:920px){nav{display:none}nav+.langsw{margin-left:auto}}
+@media(max-width:400px){.hdr .btn-sm{display:none}}
+
+/* hero */
+.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);align-items:end;padding-block:clamp(40px,6vw,80px) clamp(28px,4vw,44px)}
+.intro>*{min-width:0}
+.crumbs{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);border:1px solid var(--teal-line);background:var(--teal-dim);border-radius:100px;padding:5px 12px}
+.tag.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:0}
+.fact{background:var(--card);padding:18px 20px;min-width:0}
+.fact dt{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:4px}
+.fact dd{margin:0;font-weight:800;font-size:clamp(18px,2vw,24px);letter-spacing:-.02em;line-height:1.2}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+@media(max-width:760px){.facts{grid-template-columns:1fr 1fr}}
+
+/* twin */
+.twin-sec{padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+.twin{position:relative;border-radius:clamp(18px,2.2vw,28px);overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#165050 0%,var(--teal) 45%,var(--teal-deep) 100%);color:#E8F6F5;box-shadow:0 30px 70px rgba(13,62,62,.22)}
+.twin::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(111,183,180,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(111,183,180,.06) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.twin-top{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px clamp(16px,2vw,22px);border-bottom:1px solid rgba(111,183,180,.14)}
+.twin-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.twin-title b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.twin-title span{font:12px var(--mono);color:rgba(232,246,245,.6)}
+.seg{display:inline-flex;padding:3px;border-radius:100px;background:rgba(0,0,0,.25);border:1px solid rgba(111,183,180,.18)}
+.seg button{font:600 12.5px var(--font);color:rgba(232,246,245,.75);background:transparent;border:0;border-radius:100px;padding:8px 16px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--soft);color:var(--teal-deep)}
+.twin-body{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 330px}
+.stage-wrap{position:relative;min-width:0}
+#stage{display:block;width:100%;height:clamp(420px,62vh,640px);touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}
+.zones{position:absolute;left:14px;bottom:14px;right:14px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.zones button{pointer-events:auto;font:600 12px var(--font);color:#E8F6F5;background:rgba(7,40,40,.7);border:1px solid rgba(111,183,180,.22);border-radius:100px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(6px)}
+.zones button[aria-pressed="true"]{border-color:var(--soft);color:var(--soft)}
+.drag-hint{position:absolute;right:14px;top:12px;font:11px var(--mono);color:rgba(232,246,245,.5)}
+.overlay{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hot{position:absolute;left:0;top:0;pointer-events:auto;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid var(--soft);background:rgba(7,40,40,.75);color:var(--soft);font:600 11px var(--mono);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.hot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(111,183,180,.35);animation:ping 2.4s var(--ease) infinite}
+.hot[aria-pressed="true"]{background:var(--soft);color:var(--teal-deep)}
+@keyframes ping{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.tagl{position:absolute;left:0;top:0;transform:translate(-50%,-100%);margin-top:-8px;white-space:nowrap;font:500 11.5px/1.35 var(--mono);color:#E8F6F5;background:rgba(7,40,40,.82);border:1px solid rgba(111,183,180,.28);border-left:3px solid var(--soft);border-radius:6px;padding:5px 8px;font-variant-numeric:tabular-nums}
+.tagl b{display:block;font:600 10px var(--font);letter-spacing:.12em;text-transform:uppercase;color:rgba(232,246,245,.6)}
+.tagl.warn{border-left-color:var(--warm)} .tagl.alarm{border-left-color:var(--alarm);color:#FFE3DF}
+.side{position:relative;border-left:1px solid rgba(111,183,180,.14);padding:18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;background:rgba(0,0,0,.12)}
+.side h3{font-size:18px}
+.side p{color:rgba(232,246,245,.78);font-size:14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font:12.5px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.kv dt{color:rgba(232,246,245,.55)} .kv dd{margin:0;text-align:right}
+.does{display:flex;flex-wrap:wrap;gap:6px}
+.does span{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(111,183,180,.3);border-radius:100px;padding:4px 10px;color:var(--soft)}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font:12px/1.45 var(--mono)}
+.log li{padding:7px 9px;border-radius:6px;background:rgba(0,0,0,.2);border-left:3px solid rgba(111,183,180,.4)}
+.log li.alarm{border-left-color:var(--alarm)} .log li.ok{border-left-color:#4CC38A} .log li.info{border-left-color:var(--warm)}
+.sim{align-self:flex-start;font:600 12.5px var(--font);color:var(--teal-deep);background:var(--soft);border:0;border-radius:100px;padding:9px 16px;cursor:pointer}
+.sim:disabled{opacity:.55;cursor:default}
+.legend{position:relative;display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px clamp(16px,2vw,22px);border-top:1px solid rgba(111,183,180,.14);font:11.5px var(--mono);color:rgba(232,246,245,.7)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+@media(max-width:900px){.twin-body{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid rgba(111,183,180,.14)}#stage{height:clamp(360px,70vw,520px)}}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.use{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.use p{color:var(--muted)}
+@media(max-width:760px){.uses{grid-template-columns:1fr}}
+
+/* blocks */
+.block{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,64px);padding-block:clamp(44px,6vw,80px);border-top:1px solid var(--line)}
+.block>*{min-width:0}
+.block h2{margin-top:8px}
+.body{display:flex;flex-direction:column;gap:18px;color:var(--ink2)}
+@media(max-width:760px){.block{grid-template-columns:minmax(0,1fr)}}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.li{background:var(--card);padding:20px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.li .n{font:500 12px var(--mono);color:var(--teal)}
+.li p{color:var(--muted);font-size:14px}
+@media(max-width:640px){.list{grid-template-columns:1fr}}
+
+/* market */
+.refs{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.ref{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 22px;border-top:1px solid var(--line)}
+.ref:first-child{border-top:0}
+.ref>*{min-width:0}
+.ref .who b{display:block;font-weight:800}
+.ref .who span{font:11.5px var(--mono);color:var(--muted)}
+.ref .num{font-weight:800;color:var(--teal)}
+.ref p{font-size:14px;color:var(--ink2)}
+.ref .take{color:var(--teal);font-weight:600}
+.ref-head{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:860px){.ref{grid-template-columns:1fr;gap:8px}.ref.head{display:none}}
+.src{font-size:12.5px;color:var(--muted)}
+.src a{color:var(--teal)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.step{background:var(--card);padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.step .n{font:500 12px var(--mono);color:var(--muted)}
+.step ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.step .time{margin-top:auto;font:500 12px var(--mono);color:var(--teal)}
+.step.key{background:var(--teal);color:#fff}
+.step.key ul,.step.key .n{color:rgba(255,255,255,.75)} .step.key .time{color:var(--soft)}
+@media(max-width:900px){.road{grid-template-columns:1fr}}
+@media(max-width:520px){.road{grid-template-columns:1fr}}
+.callout{padding:18px 20px;border-radius:16px;background:var(--teal-dim);border:1px solid var(--teal-line);color:var(--teal);font-weight:600;max-width:72ch}
+
+/* portal */
+.portal{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(13,62,62,.10)}
+.p-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--muted)}
+.chart{padding:16px 18px}
+.chart svg{display:block;width:100%;height:auto}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:11px 18px;border-top:1px solid var(--line);font-size:14px}
+.rows .v{font:12.5px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+.chip{font:700 10.5px var(--font);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px;white-space:nowrap}
+.chip.ok{color:var(--ok);background:rgba(31,138,91,.1)} .chip.warn{color:#9A5B12;background:rgba(242,166,90,.18)} .chip.plan{color:var(--teal);background:var(--teal-dim)}
+@media(max-width:520px){.rows li{grid-template-columns:minmax(0,1fr) auto}.rows .v{grid-column:1;text-align:left}}
+.pilots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pilot{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--teal);min-width:0}
+.pilot p{color:var(--muted);font-size:14px}
+@media(max-width:640px){.pilots{grid-template-columns:1fr}}
+
+/* table */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:13px 18px;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+td:last-child{color:var(--teal);font-weight:600}
+
+/* cta */
+.cta{margin-block:clamp(20px,4vw,40px) clamp(44px,6vw,80px);border-radius:clamp(18px,2.2vw,28px);background:var(--teal);color:#fff;padding:clamp(28px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:end;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(111,183,180,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,183,180,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.cta>*{position:relative;min-width:0}
+.cta h2 span{color:var(--soft)}
+.cta p{color:rgba(255,255,255,.78)}
+.contact{display:flex;flex-direction:column;gap:10px;font:14px var(--mono)}
+.contact .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid rgba(111,183,180,.25);border-radius:12px;background:rgba(0,0,0,.15)}
+.contact button{font:600 12px var(--font);color:var(--teal-deep);background:var(--soft);border:0;border-radius:100px;padding:6px 12px;cursor:pointer}
+@media(max-width:760px){.cta{grid-template-columns:1fr}}
+footer{padding-block:24px 40px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line)}
+
+/* site visual */
+.bs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
+.bs>*{min-width:0}
+.win{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.win-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);font:11.5px var(--mono);color:var(--muted)}
+.win-bar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.win-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.win-cap{padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.ph{border-radius:8px;background:rgba(10,10,10,.05);height:14px}
+.ph.h{height:34px}.ph.img{height:56px}
+.anch{font:11px var(--mono);color:#9A5B12}
+.tree{display:flex;flex-direction:column;gap:6px;font:12.5px/1.4 var(--mono)}
+.tree .n0{font-weight:500;color:var(--teal)}
+.tree ul{list-style:none;margin:0 0 0 14px;padding:0 0 0 12px;border-left:1px solid var(--teal-line);display:flex;flex-direction:column;gap:5px}
+.tree li span{color:var(--muted)}
+.tree .lang{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tree .lang b{font:700 10.5px var(--font);letter-spacing:.06em;color:var(--teal);background:var(--teal-dim);border:1px solid var(--teal-line);border-radius:100px;padding:3px 9px}
+.tree .lang b.next{color:var(--muted);background:transparent;border-style:dashed}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:var(--teal);color:#E8F6F5;border-radius:20px;overflow:hidden;position:relative}
+.case::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(111,183,180,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(111,183,180,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.case>*{position:relative;min-width:0;padding:22px}
+.case h3{font-size:22px;letter-spacing:-.02em}
+.case p{color:rgba(232,246,245,.78);font-size:14px}
+.case .crumbs{color:rgba(232,246,245,.55);margin-bottom:10px}
+.case dl{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(111,183,180,.15);margin:0;border-left:1px solid rgba(111,183,180,.15)}
+.case dl div{background:rgba(7,40,40,.55);padding:14px 16px}
+.case dt{font:11px var(--mono);color:rgba(232,246,245,.55)}
+.case dd{margin:0;font-weight:800;font-size:18px;color:#fff}
+.found{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.found>*{min-width:0}
+.q{font:12.5px var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:100px;padding:8px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res{display:flex;flex-direction:column;gap:2px;padding:4px 2px}
+.res small{font:11.5px var(--mono);color:var(--ok)}
+.res b{color:#1a4fd6;font-weight:600;font-size:15px}
+.res p{font-size:13px;color:var(--muted)}
+.ai{font-size:13.5px;color:var(--ink2);background:var(--teal-dim);border-radius:12px;padding:12px 14px}
+.ai u{text-decoration:none;font:600 11px var(--mono);color:var(--teal);border:1px solid var(--teal-line);border-radius:100px;padding:1px 7px;margin-left:4px}
+.intro-note{display:flex;flex-direction:column;gap:14px;font-size:16px;color:var(--ink2);max-width:68ch}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:6px}
+.steps3>div{background:var(--card);padding:18px 20px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.steps3 .n{font:500 12px var(--mono);color:var(--teal)}
+.steps3 p{font-size:14px;color:var(--muted)}
+.bridge{padding-block:clamp(44px,6vw,80px) 8px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,4vw,64px)}
+.bridge>*{min-width:0}
+@media(max-width:860px){.bs,.found,.case{grid-template-columns:1fr}.case dl{border-left:0;border-top:1px solid rgba(111,183,180,.15)}}
+@media(max-width:760px){.steps3,.bridge{grid-template-columns:1fr}}
+
+.more{margin-top:6px}
+.more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;font:700 15px var(--font);color:#fff;background:var(--teal);border-radius:16px;padding:16px 20px;position:relative;box-shadow:0 10px 30px rgba(13,62,62,.18);transition:transform .2s var(--ease),box-shadow .2s}
+.more>summary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(13,62,62,.26)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary .ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--teal-deep);display:flex;align-items:center;justify-content:center;font:600 20px var(--mono);line-height:1;position:relative;transition:transform .3s var(--ease)}
+.more>summary .ic::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--soft);animation:ping 2s var(--ease) infinite}
+.more>summary .tx{flex:1;min-width:0}
+.more>summary .hint{flex:none;font:500 11.5px var(--mono);color:var(--soft);letter-spacing:.04em}
+.more[open]>summary .ic{transform:rotate(45deg)}
+.more[open]>summary .ic::after{animation:none;opacity:0}
+.more[open]>summary{background:var(--teal-deep)}
+.more>summary:focus-visible{outline:2px solid var(--teal-light);outline-offset:3px}
+.more-body{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+.more[open] .more-body{animation:dropIn .45s var(--ease)}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.more>summary .hint{display:none}}
+.plain{font-size:17px;line-height:1.6;color:var(--ink2);max-width:62ch}
+@media (prefers-reduced-motion: reduce){.more>summary .ic::after{animation:none}.hot::after{animation:none}.btn,.btn:hover{transition:none;transform:none}}
+</style>
+<style>
+/* EliSynTea: доп. стили поверх стиля Erewhile Digital */
+.ph-note{display:inline-block;background:#FFF3D6;border:1px dashed #D9A441;color:#7A5410;border-radius:6px;padding:0 6px;font-weight:700}
+.app-sec{padding-block:clamp(28px,4vw,48px) clamp(44px,6vw,80px)}
+.app{position:relative;border-radius:clamp(18px,2.2vw,28px);overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#165050 0%,var(--teal) 45%,var(--teal-deep) 100%);color:#E8F6F5;box-shadow:0 30px 70px rgba(13,62,62,.22);display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,56px)}
+.app::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(111,183,180,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(111,183,180,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.app>*{position:relative;min-width:0}
+.app h2{color:#fff}.app h2 span{color:var(--soft)}
+.app .lede{color:rgba(232,246,245,.75)}
+.app .label{color:var(--soft)}
+.app ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:rgba(232,246,245,.85)}
+.app .note{font-size:12.5px;color:rgba(232,246,245,.6);border-top:1px solid rgba(111,183,180,.15);padding-top:12px}
+@media(max-width:860px){.app{grid-template-columns:1fr}.phone{margin-inline:auto}}
+.phone{width:100%;max-width:320px;background:#0b1f1f;border-radius:38px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 0 0 2px rgba(111,183,180,.18)}
+.scr{background:#FBF8F4;color:#2B2433;border-radius:28px;padding:20px 16px 18px;min-height:560px;display:flex;flex-direction:column;gap:14px;font-family:var(--font)}
+.scr .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7B5EA7}
+.scr h4{margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.scr .sub{font-size:12.5px;color:#7a7280;margin-top:-8px}
+.cups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cup{border:1px solid #E6DDEF;background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:600 12.5px var(--font);color:#2B2433;transition:transform .2s var(--ease)}
+.cup:hover{transform:translateY(-1px)}
+.cup:focus-visible,.chip:focus-visible,.reorder:focus-visible,.lemon:focus-visible{outline:2px solid #7B5EA7;outline-offset:2px}
+.cup svg{width:44px;height:44px}
+.cup .liq{transition:fill .8s var(--ease)}
+.cup[aria-pressed="true"]{border-color:#7B5EA7;background:#F4EEFA}
+.cup small{font-weight:500;color:#7a7280;font-size:11px}
+.lemon{align-self:center;border:0;background:transparent;font:600 12px var(--font);color:#7B5EA7;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+.feel{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid #E6DDEF;background:#fff;border-radius:100px;padding:6px 11px;font:600 12px var(--font);color:#2B2433;cursor:pointer}
+.chip[aria-pressed="true"]{background:#7B5EA7;border-color:#7B5EA7;color:#fff}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.days i{aspect-ratio:1;border-radius:50%;background:#EDE7F2}
+.days i.on{background:#7B5EA7}
+.days i.half{background:linear-gradient(90deg,#7B5EA7 50%,#EDE7F2 50%)}
+.days i.today{box-shadow:0 0 0 2px #FBF8F4,0 0 0 3.5px #7B5EA7}
+.pack{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #E6DDEF;border-radius:16px;padding:10px 12px;font-size:12.5px}
+.pack b{font-size:15px}
+.reorder{border:0;border-radius:100px;background:#2B2433;color:#fff;font:700 12px var(--font);padding:8px 12px;cursor:pointer;white-space:nowrap}
+.toast{font-size:12px;color:#1F8A5B;min-height:16px}
+.mini-h{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7a7280}
+.vars{display:flex;flex-direction:column;gap:10px}
+.var{border:1px solid rgba(111,183,180,.18);border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.03)}
+.var.key{border-color:var(--soft);background:rgba(111,183,180,.08)}
+.var p{font-size:13.5px;color:rgba(232,246,245,.78);margin-top:6px}
+.vh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.vh b{color:#fff;font-size:14.5px}
+.vt{font-size:11px;font-weight:700;border-radius:100px;padding:3px 10px;border:1px solid rgba(111,183,180,.35);color:var(--soft)}
+.vt.no{color:#FFB4AA;border-color:rgba(255,107,91,.45)}
+.vt.yes{background:var(--soft);color:var(--teal-deep);border-color:var(--soft)}
+.pv{display:inline-flex;padding:3px;border-radius:100px;border:1px solid rgba(111,183,180,.3);background:rgba(0,0,0,.15)}
+.pv button{font:700 12.5px var(--font);border:0;background:transparent;color:rgba(232,246,245,.75);border-radius:100px;padding:9px 14px;cursor:pointer;min-height:40px}
+.pv button[aria-pressed="true"]{background:var(--soft);color:var(--teal-deep)}
+.pv button:focus-visible,.rb:focus-visible{outline:2px solid var(--teal-light);outline-offset:2px}
+.scr.chat{background:#EFE9E1;padding:0;gap:0;overflow:hidden}
+.chat-h{display:flex;gap:10px;align-items:center;background:#2B2433;color:#fff;padding:14px 14px 12px}
+.chat-h b{font-size:14px;display:block}.chat-h small{font-size:11px;opacity:.7}
+.av{width:32px;height:32px;border-radius:50%;background:#7B5EA7;display:grid;place-items:center;font-weight:800}
+.msgs{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 12px;overflow-y:auto;max-height:430px;min-height:430px}
+.bub{max-width:82%;padding:8px 11px;border-radius:14px;font-size:13px;line-height:1.4;background:#fff;color:#2B2433;align-self:flex-start;border-top-left-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.bub.me{align-self:flex-end;background:#DCF3E3;border-top-left-radius:14px;border-top-right-radius:4px}
+.bub small{display:block;font-size:10px;color:#8a8290;margin-top:3px;text-align:right}
+.replies{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 14px;background:#F7F2EC;border-top:1px solid rgba(0,0,0,.06);min-height:62px}
+.rb{border:1px solid #7B5EA7;background:#fff;color:#7B5EA7;border-radius:100px;padding:8px 12px;font:700 12.5px var(--font);cursor:pointer;min-height:38px}
+.mini-note{font-size:11px;color:#8a8290;align-self:center}
+.tabp{display:flex;flex-direction:column;gap:14px;flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#fff;border:1px solid #E6DDEF;border-radius:16px;padding:4px;margin-top:auto}
+.tabs button{border:0;background:transparent;border-radius:12px;padding:9px 4px;font:700 12px var(--font);color:#7a7280;cursor:pointer;min-height:38px}
+.tabs button[aria-selected="true"]{background:#2B2433;color:#fff}
+.tabs button:focus-visible{outline:2px solid #7B5EA7;outline-offset:2px}
+.cyc{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cyc i{aspect-ratio:1;border-radius:50%;background:#EDE7F2;display:grid;place-items:center;font:600 10px var(--font);font-style:normal;color:#7a7280}
+.cyc i.m{background:#C77DBF;color:#fff}.cyc i.o{background:#7B5EA7;color:#fff}
+.cyc i.t{box-shadow:0 0 0 2px #FBF8F4,0 0 0 3.5px #2B2433;color:#2B2433;font-weight:800}
+.cyc i.t.m,.cyc i.t.o{color:#fff}
+.cyl{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:#7a7280}
+.cyl i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.lock{font-size:12px;color:#5a5260;background:#fff;border:1px solid #E6DDEF;border-radius:14px;padding:10px 12px}
+.brw{position:relative;height:210px;display:grid;place-items:center}
+.brc{width:120px;height:120px;border-radius:30%;background:radial-gradient(circle at 35% 30%,#E6DDEF,#7B5EA7);transform:scale(.6);transition:transform 4s linear;opacity:.9}
+.brt{position:absolute;display:flex;flex-direction:column;align-items:center;color:#fff;text-shadow:0 1px 6px rgba(43,36,51,.4)}
+.brt b{font-size:16px}.brt span{font-size:26px;font-weight:800}
+@media(prefers-reduced-motion:reduce){.brc{transition:none}}
+.scope{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+.scope>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.scope ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+.scope li{padding-left:24px;position:relative}
+.scope .in li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:800}
+.scope .out li::before{content:"–";position:absolute;left:4px;color:var(--muted);font-weight:800}
+.scope .out{background:transparent;align-self:start}
+@media(max-width:760px){.scope{grid-template-columns:1fr}}
+.subc{position:relative;overflow:hidden;border-radius:24px;padding:clamp(22px,3vw,34px);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.subc h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.03em;color:var(--teal)}
+.subc p{color:var(--ink2);max-width:58ch}
+.subf{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.subf span{background:var(--teal-dim);border:1px solid var(--teal-line);border-radius:100px;padding:6px 13px;font-size:13px;font-weight:600;color:var(--teal)}
+:root{--soft:#6FB7B4;--teal-light:#6FB7B4}
+@media(max-width:600px){.costs{font-size:13px;table-layout:fixed}.costs th:nth-child(2),.costs th:nth-child(3){width:76px}.costs th,.costs td{padding:10px 8px}.costs th{white-space:normal}.costs td:first-child{overflow-wrap:anywhere}}
+.costs{width:100%;min-width:0;border-collapse:collapse;font-size:14.5px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.costs th,.costs td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.costs th{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.costs td:last-child{white-space:nowrap;font-weight:700}
+.costs tr:last-child td{border-bottom:0}
+.gift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.gift>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.gift>div.key{background:var(--teal);color:#E8F6F5;border-color:var(--teal)}
+.gift>div.key .label{color:var(--soft)}
+.gift .big{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+@media(max-width:760px){.gift{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.feat>div{background:var(--card);padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.feat b{font-size:14px}.feat span{font-size:13px;color:var(--muted)}
+@media(max-width:760px){.feat{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.cup,.cup .liq{transition:none}}
+.scr.gl{position:relative;overflow:hidden;background:linear-gradient(160deg,#F6F1FA 0%,#EDE6F7 45%,#F7EEF3 100%);gap:14px;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(36px);opacity:.75;z-index:-1}
+.b1{width:220px;height:220px;background:#B9A3EE;top:-60px;right:-70px}
+.b2{width:200px;height:200px;background:#8FB0F5;top:220px;left:-90px;opacity:.55}
+.b3{width:200px;height:200px;background:#F4BFD8;bottom:-60px;right:-40px;opacity:.7}
+.glass{background:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 8px 24px rgba(91,70,140,.10)}
+.gtop{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6E5A93}
+.ghead small{font-size:12px;color:#7a7088}.ghead h4{margin:2px 0 0;font-size:24px;font-weight:800;letter-spacing:-.03em;color:#2B2433}
+.gcups{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.gcup{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border-radius:16px;border:1px solid transparent;background:transparent;font:600 13px var(--font);color:#2B2433;cursor:pointer;transition:background .3s var(--ease)}
+.gcup i{width:34px;height:34px;border-radius:50%;display:block;border:1.5px solid #2B2433;position:relative;transition:background .3s}
+.gcup i.moon{border:0;box-shadow:inset -10px -4px 0 0 #2B2433}
+.gcup[aria-pressed="true"] i.moon{background:transparent;box-shadow:inset -10px -4px 0 0 #7B5EA7}
+.gcup[aria-pressed="true"]{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.gcup[aria-pressed="true"] i{background:#7B5EA7;border-color:#7B5EA7}
+.gfeel,.gpack{padding:14px;display:flex;flex-direction:column;gap:10px}
+.gfeel small,.gpl small{font-size:11.5px;color:#7a7088}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchips button{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.45);border-radius:100px;padding:7px 12px;font:600 12px var(--font);color:#2B2433;cursor:pointer;min-height:34px}
+.gchips button[aria-pressed="true"]{background:#2B2433;color:#fff;border-color:#2B2433}
+.gpl{display:flex;flex-direction:column;gap:2px}.gpl b{font-size:13px}
+.bar{height:6px;border-radius:6px;background:rgba(255,255,255,.7);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8FB0F5,#7B5EA7);border-radius:6px;transition:width .4s var(--ease)}
+.glink{align-self:flex-start;border:0;background:transparent;padding:4px 0;font:700 12.5px var(--font);color:#6E5A93;cursor:pointer}
+.gring{position:relative;align-self:center;width:200px;height:200px;border-radius:50%;display:grid;place-items:center;padding:18px}
+.gring svg{width:100%;height:100%}
+#ring{transition:stroke-dashoffset .6s var(--ease)}
+.gnum{position:absolute;display:flex;flex-direction:column;align-items:center}.gnum b{font-size:44px;font-weight:800;letter-spacing:-.04em;color:#2B2433;line-height:1}.gnum small{font-size:11.5px;color:#7a7088}
+.gtxt{font-size:13px;color:#4a4256;text-align:center}
+.gbtn{align-self:center;border:1px solid rgba(255,255,255,.85);background:rgba(43,36,51,.88);color:#fff;border-radius:100px;padding:11px 20px;font:700 12.5px var(--font);cursor:pointer;min-height:40px}
+.glock{font-size:11.5px;color:#7a7088;text-align:center}
+.gcup:focus-visible,.gchips button:focus-visible,.gbtn:focus-visible,.glink:focus-visible,.tabs button:focus-visible{outline:2px solid #7B5EA7;outline-offset:2px}
+.tabp{display:flex;flex-direction:column;gap:14px;flex:1}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;margin-top:auto;border-radius:100px}
+.tabs button{border:0;background:transparent;border-radius:100px;padding:9px 4px;font:700 12px var(--font);color:#6E6478;cursor:pointer;min-height:38px}
+.tabs button[aria-selected="true"]{background:rgba(255,255,255,.85);color:#2B2433;box-shadow:0 2px 8px rgba(91,70,140,.12)}
+.brw{position:relative;height:220px;display:grid;place-items:center}
+.brc{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(185,163,238,.65) 60%,rgba(143,176,245,.55));border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(123,94,167,.25),inset 0 0 20px rgba(255,255,255,.6);transform:scale(.62);transition:transform 4s ease-in-out}
+.brt{position:absolute;display:flex;flex-direction:column;align-items:center;color:#2B2433}
+.brt b{font-size:15px}.brt span{font-size:26px;font-weight:800}
+.toast{font-size:12px;color:#1F8A5B;min-height:16px;text-align:center}
+@media(prefers-reduced-motion:reduce){.brc,.bar i,#ring,.gcup{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hdr">
+<a class="brand" href="#top">Erewhile Digital<small>EliSynTea</small></a>
+<nav aria-label="Sadaļas">
+<a href="#intro">Ievads</a><a href="#shop">Veikals</a><a href="#rituals">Rituāli</a><a href="#visibility">Redzamība</a><a href="#app">Pavadonis</a><a href="#plan">Plāns</a><a href="#contact">Kontakti</a>
+</nav>
+<a class="btn btn-teal btn-sm" href="https://erewhile.digital/" rel="noopener" target="_blank">erewhile.digital</a>
+</div>
+</header>
+<main id="top">
+<div class="wrap">
+<section class="intro">
+<div>
+<div class="crumbs">Piedāvājums / EliSynTea</div>
+<h1>Interneta veikals <span>EliSynTea</span></h1>
+<p class="lede" style="margin-top:14px">Struktūra, funkcijas, palaišanas plāns un izmaksas.</p>
+<div class="tags"><span class="tag solid">Interneta veikals</span><span class="tag">Rituāli un ceremonijas</span><span class="tag">Redzamība</span><span class="tag">Tējas pavadonis</span></div>
+</div>
+<div>
+<p class="lede">Anketā jūs aprakstījāt veikalu latviešu un angļu valodā, ko pašas atjaunosiet katru nedēļu, ar vietu jauniem produktiem, komplektiem un ceremonijām. Tālāk parādu, kā es to redzu un ko var pievienot, lai jūs atrastu un pie jums atgrieztos.</p>
+<div class="actions"><a class="btn btn-teal" href="#intro">Lasīt piedāvājumu</a><a class="btn btn-ghost" href="#app">Izmēģināt pavadoni</a></div>
+</div>
+</section>
+<dl class="facts">
+<div class="fact"><dt>produkti</dt><dd>līdz 20</dd></div>
+<div class="fact"><dt>valodas</dt><dd>LV · EN</dd></div>
+<div class="fact"><dt>vietnes palaišana</dt><dd>≈ 6 nedēļas</dd></div>
+<div class="fact"><dt>pielāgots meklēšanai</dt><dd>Google · MI</dd></div>
+</dl>
+</div>
+<div class="wrap">
+<section class="block" id="intro">
+<div><span class="label">Ar ko es sāku</span><h2>Jūsu anketa un <span>trīs mīļākie veikali</span></h2></div>
+<div class="body">
+<div class="intro-note">
+<p><b>Elizabete un Sindija, paldies par anketu!</b> Es to izlasīju un apskatīju trīs veikalus, kas jums patīk: hwlmaison.com, adaptogenritual.com un vitalityessences.com.</p>
+<p>No tiem paņēmu nevis dizainu, bet paņēmienus. HWL Maison vietnē tā ir mierīga, eleganta pasniegšana un sadaļas «viņai», «viņam», «rituāli». Adaptogen Ritual vietnē veikals, zināšanas un kopiena ir savienoti vienā sistēmā, un produkti tiek pārdoti gatavos komplektos konkrētam mērķim.</p>
+<p>Tāpēc piedāvājums sastāv no trim daļām. Veikals kopā ar rituāliem un redzamība ir pamats, bet tējas pavadoni var pievienot vēlāk.</p>
+</div>
+<div class="steps3">
+<div><span class="n">1. daļa</span><h3>Veikals un rituāli</h3><p>Katalogs ar sadaļām, apmaksa, piegāde, pircēja konts, paciņu abonements, komplekti, ceremoniju lapa.</p></div>
+<div><span class="n">2. daļa</span><h3>Redzamība</h3><p>Google, MI asistenti, LinkedIn un citas platformas, reklāma nākotnei.</p></div>
+<div><span class="n">3. daļa · pēc izvēles</span><h3>Tējas pavadonis</h3><p>Lietotne: tēja, privāts cikla kalendārs, elpošanas prakses.</p></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="shop">
+<div><span class="label">1. daļa · Veikals</span><h2>Veikals, kurā <span>ir vieta izaugsmei</span></h2></div>
+<div class="body">
+<p class="plain">Veikalu sadalu sadaļās tā, lai to būtu viegli paplašināt. Ja parādīsies jauni produkti, par kuriem rakstījāt anketā, piemēram, tēja vīriešiem, komplekti vai vīraks, tie vienkārši nostāsies savās vietās.</p>
+<div class="win">
+<div class="win-bar"><i></i><i></i><i></i><span>Veikala struktūra</span></div>
+<div class="win-body tree">
+<span class="n0">Sākums</span>
+<ul>
+<li>Veikals<ul><li>Viņai · Femini’tea</li><li>Viņam · drīzumā</li><li>Rituāli un komplekti</li><li>Atmosfēra: vīraks, turētāji</li><li>Dāvanu kartes</li></ul></li>
+<li>Ceremonijas un meistarklases</li>
+<li>Zināšanas<ul><li>augu bibliotēka</li><li>žurnāls (blogs)</li></ul></li>
+<li>Par mums · Piegāde un atgriešana</li>
+<li>Mans konts · Izlase</li>
+</ul>
+<div class="lang"><b>LV</b><b>EN</b></div>
+</div>
+<div class="win-cap">Ap 30 lapām, plus lapa katram produktam un rakstam.</div>
+</div>
+
+<p class="callout">Dārgi izskatās nevis vietne ar daudziem efektiem, bet tā, kurā ir daudz brīvās telpas, lielas fotogrāfijas un mierīgs teksts. Tāpēc svarīgākais ieguldījums šeit ir fotogrāfijas.</p>
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Sīkāk: kas būs veikalā (pēc jūsu anketas)</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<div class="feat">
+<div><b>Filtri un meklēšana</b><span>pēc sadaļas, mērķa, augiem</span></div>
+<div><b>Pircēja konts</b><span>pasūtījumu vēsture, atkārtots pasūtījums ar vienu klikšķi</span></div>
+<div><b>Izlase</b><span>saglabāt un atgriezties vēlāk</span></div>
+<div><b>Atlaižu kodi</b><span>draudzenēm, blogeriem, svētkiem</span></div>
+<div><b>Atsauksmes</b><span>ar foto, pēc pirkuma pienāk lūgums atstāt atsauksmi</span></div>
+<div><b>Žurnāls</b><span>raksti par augiem un rituāliem, arī LV un EN</span></div>
+<div><b>Apmaksa</b><span>jebkuras bankas kartes, Apple Pay un Google Pay caur Stripe, PayPal</span></div>
+<div><b>Piegāde</b><span>Latvijas Pasts un Unisend pakomāti, pa pasauli ar pastu</span></div>
+<div><b>Apmaksa ar rēķinu</b><span>tiem, kas nemaksā ar karti: rēķins ar rekvizītiem automātiski pienāk e-pastā, arī uzņēmumiem</span></div>
+</div>
+<p class="plain" style="font-size:15px">Pārvaldība: jūs abas ieejat administrācijas panelī no telefona vai datora, maināt cenas, pievienojat produktus un rakstus. Tas ir parasts WordPress panelis: visu parādīšu vienā tikšanās reizē un atstāšu īsu instrukciju.</p>
+</div>
+</details>
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Sīkāk: uz kā veidoju un ko pieslēgt</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<div class="list">
+<div class="li"><span class="n">Platforma</span><h3>WordPress un WooCommerce</h3><p>Visizplatītākā sistēma veikaliem. Vietne un visi dati pieder jums, nav obligāta platformas ikmēneša abonementa, un jebkuram uzdevumam ir gatavi paplašinājumi: atsauksmes, izlase, abonements, pieteikšanās ceremonijām.</p></div>
+<div class="li"><span class="n">Apmaksa</span><h3>Stripe un PayPal</h3><p>Stripe pieņem jebkuras bankas kartes, Apple Pay un Google Pay. PayPal ir ērts pircējiem no citām valstīm.</p></div>
+<div class="li"><span class="n">Piegāde</span><h3>Latvijas Pasts un Unisend</h3><p>Pircējs, veicot pasūtījumu, pats izvēlas pakomātu vai pasta nodaļu. Uzlīmes sūtījumiem drukā tieši no administrācijas paneļa.</p></div>
+<div class="li"><span class="n">Jaunumu vēstules</span><h3>Vēstules pircējiem</h3><p>Sveiciena vēstule, atgādinājums pēc 25 dienām «tēja beidzas», jaunumi par ceremonijām. Tas ir lētākais veids, kā pārdot atkārtoti.</p></div>
+<div class="li"><span class="n">Instagram un Google</span><h3>Produkti tieši sociālajos tīklos</h3><p>Veikala katalogs parādās Instagram, produktus var atzīmēt fotogrāfijās. Plus Google Merchant: produkti redzami Google meklēšanā ar cenu un foto.</p></div>
+
+<div class="li"><span class="n">PVN</span><h3>Bez PVN, ar rezervi nākotnei</h3><p>Kamēr neesat PVN maksātājas, cenas ir bez PVN. Ja kļūsiet, nodokli ieslēdz iestatījumos — veikals nav jāpārtaisa.</p></div>
+</div>
+</div>
+</details>
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Piezīme: teksti par tējas labumu</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<p class="plain" style="font-size:15px">Neliela piezīme. Uztura bagātinātājiem ES ir stingri noteikumi par to, ko drīkst solīt pircējam, un vietnē, kuru indeksē meklētāji, tie jāievēro īpaši precīzi. Jūs to pārzināt labāk par mani, tāpēc teksti par tējas labumu paliek jūsu ziņā, bet es parūpēšos, lai viss būtu rūpīgi noformēts.</p>
+</div>
+</details>
+</div>
+</section>
+
+<section class="block" id="rituals">
+<div><span class="label">1. daļa · Rituāli veikalā</span><h2>Pārdot <span>nevis paciņu, bet rituālu</span></h2></div>
+<div class="body">
+<p class="plain">Ar vienu Femini’tea paciņu pietiek aptuveni mēnesim. Tātad pircēja, kurai patika, atgriezīsies pēc 30 dienām, ja tas būs ērti. No tā rodas abonementa ideja.</p>
+<div class="subc">
+<span class="label">Abonements</span>
+<h3>«Rituāls»</h3>
+<p>Paciņa pienāk pati, pircējai nav jāatceras par pasūtījumu. Jums tie ir prognozējami pārdošanas apjomi katru mēnesi. Abonements ir iebūvēts veikalā un ietilpst tā cenā.</p>
+<div class="subf"><span>ik pēc 30 dienām</span><span>uz 1 vai 3 mēnešiem</span><span>pārvaldība kontā</span><span>piegāde uz pakomātu</span></div>
+</div>
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Sīkāk: kā darbojas abonements</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<div class="list">
+<div class="li"><span class="n">Varianti</span><h3>Katru mēnesi vai uzreiz uz 3</h3><p>Ikmēneša maksājums vai 3 mēneši uzreiz ar nelielu atlaidi, piemēram, 10 %. Atlaides apmēru nosakāt jūs.</p></div>
+<div class="li"><span class="n">Pirmā kaste</span><h3>Neliela sveiciena dāvana</h3><p>Kartīte ar pagatavošanas recepti un, piemēram, mērkarote. Tā pirmais sūtījums paliek atmiņā.</p></div>
+<div class="li"><span class="n">Katru trešo mēnesi</span><h3>Jaunuma paraugs</h3><p>Vīriešu tēja, jauns komplekts vai vīraks. Abonentes pirmās izmēģina jauno.</p></div>
+<div class="li"><span class="n">Brīvība</span><h3>Izlaist, pārcelt, atcelt</h3><p>Viss pircēja kontā ar vienu klikšķi. Jo vieglāk iziet, jo mierīgāk cilvēki abonē.</p></div>
+</div>
+</div>
+</details>
+<div class="list">
+<div class="li"><span class="n">Komplekti</span><h3>Rituāli konkrētam mērķim</h3><p>«Rīta rituāls», «Diviem», «Dāvana draudzenei»: tēja, vīraks, turētājs un kartīte vienā kastē. Veikalā tie ir parasti produkti.</p></div>
+<div class="li"><span class="n">Ceremonijas</span><h3>Tikšanos lapa ar pieteikšanos</h3><p>Viena lapa, kurā jūs pašas pievienojat tuvākās ceremonijas un meistarklases. Pieteikšanās iepriekš, vietu limits, atgādinājums dalībniekiem dienu iepriekš.</p></div>
+<div class="li"><span class="n">Formāti</span><h3>Ne tikai atvērtas tikšanās</h3><p>Tējas ceremonija var būt komandas saliedēšanas pasākums uzņēmumam, notikums koprades telpā Rīgā vai kopīga tikšanās ar jogas studiju un līdzīgām vietām.</p></div>
+<div class="li"><span class="n">Kopiena</span><h3>Pēc ceremonijas</h3><p>Dalībnieki saņem vēstuli ar recepti, atlaides kodu un ielūgumu uz nākamo tikšanos, bet pašā ceremonijā var pievienot savā telefonā tējas pavadoni.</p></div>
+</div>
+</div>
+</section>
+<section class="block" id="visibility">
+<div><span class="label">2. daļa · Redzamība</span><h2>Lai jūs atrastu <span>no pirmās dienas</span></h2></div>
+<div class="body">
+<p class="plain">Veikals pats par sevi pircējus neatved. Tāpēc jau no paša sākuma to veidoju tā, lai to saprastu Google un MI asistenti, piemēram, ChatGPT, un lai par EliSynTea runātu ne tikai jūsu vietnē.</p>
+<div class="list">
+<div class="li"><span class="n">Google un MI</span><h3>Katrs produkts un raksts atrodams atsevišķi</h3><p>Katrai tējai, komplektam, ceremonijai un rakstam ir sava lapa LV un EN ar saprotamu aprakstu, cenu un atsauksmēm. Google šādas lapas rāda ar foto un cenu, un MI asistenti labprātāk iesaka zīmolus, par kuriem internetā ir skaidri fakti.</p></div>
+<div class="li"><span class="n">LinkedIn</span><h3>Raksti no bloga arī tur</h3><p>Katru žurnāla rakstu var publicēt arī LinkedIn jūsu vārdā ar saiti uz veikalu. Tiešus pārdošanas apjomus tas dod maz, toties tas ir spēcīgs ārējs atbalsts meklēšanai un vieta, kur stāstīt par ceremonijām komandām un uzņēmumiem.</p></div>
+<div class="li"><span class="n">Google Kartes</span><h3>Uzņēmuma profils Google</h3><p>Ceremoniju vieta, foto, atsauksmes. Cilvēki, kas meklē «tējas ceremonija Rīga», redz jūs kartē.</p></div>
+<div class="li"><span class="n">Pieminējumi</span><h3>Citas platformas</h3><p>Pinterest skaistām tējas un rituālu fotogrāfijām, Latvijas portāli par veselību un dzīvesstilu, kopīgi ieraksti ar jogas studijām un saloniem. Katrs pieminējums ar saiti palīdz veikalam meklēšanā.</p></div>
+</div>
+<p class="callout">Īstas jūsu tēju, roku un ceremoniju fotogrāfijas un video darbojas labāk nekā MI ģenerēts saturs. Google novērtē oriģinālu saturu un personisko pieredzi, bet MI veidotiem produktu attēliem Google Shopping jābūt marķētiem ar īpašu atzīmi. Tāpēc veikalam iesaku īstus kadrus.</p>
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Sīkāk: reklāma nākotnei</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<div class="list">
+<div class="li"><span class="n">Instagram un Facebook</span><h3>Reklāma ap ceremonijām</h3><p>Nelielas kampaņas 1–2 nedēļas pirms katras ceremonijas sievietēm 25–60 gadu vecumā Rīgā.</p></div>
+
+<div class="li"><span class="n">Google</span><h3>Produkti Google meklēšanā</h3><p>Kad veikalā būs atsauksmes un vairāki produkti, var palaist reklāmu ar foto un cenu tieši meklēšanā.</p></div>
+<div class="li"><span class="n">Secība</span><h3>Vispirms veikals, tad reklāma</h3><p>Maksāt par reklāmu ir vērts, kad veikals ir gatavs pieņemt pasūtījumus un pārliecināt. Tad katrs eiro strādā.</p></div>
+</div>
+</div>
+</details>
+</div>
+</section>
+
+
+</div>
+
+<section class="app-sec" id="app">
+<div class="wrap">
+<div class="app">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="label">3. daļa · Tējas pavadonis · pēc izvēles</span>
+<h2>Lietotne, pie kuras <span>atgriežas katru dienu</span></h2>
+<p class="lede">Jūs jautājāt par lietotni, kurā atzīmēt rīta un vakara tasīti un pašsajūtu. Ja tā prot tikai to, to ātri aizmirst. Tāpēc iesaku tai dot trīs funkcijas, pie kurām atgriežas, kad tas ir vajadzīgs.</p>
+<div class="vars">
+<div class="var"><div class="vh"><b>Tēja</b></div><p>Rīta un vakara tasīte, pašsajūta, cik paciņā palicis un poga «pasūtīt vēlreiz».</p></div>
+<div class="var key"><div class="vh"><b>Cikls</b><span class="vt yes">pilnīgi privāti</span></div><p>Savs cikla kalendārs, kā ierastajās lietotnēs. Šie dati glabājas tikai telefonā: ne jūs, ne es tos neredzam. Veikals zina tikai to, cik tasīšu izdzerts.</p></div>
+<div class="var"><div class="vh"><b>Elpošana</b></div><p>Dažas īsas prakses, lai nomierinātos un atgūtos stresa brīdī. Piemēram, kvadrātelpošana: ieelpa, pauze, izelpa, pauze, katru skaitot līdz 4.</p></div>
+</div>
+<p class="lede" style="font-size:15px">Pa labi ir strādājošs piemērs, pārslēdziet cilnes ekrāna apakšā.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+<div class="pv" role="group" aria-label="Variants"><button type="button" aria-pressed="true" data-v="pwa">Lietotne</button><button type="button" aria-pressed="false" data-v="bot">Atgādinājumi WhatsApp</button></div>
+<div class="phone" aria-label="Tējas pavadoņa piemērs">
+<div class="scr gl" id="v-pwa">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="gtop"><span>EliSynTea</span><span id="tab-note">12. diena no 30</span></div>
+
+<div class="tabp" id="t-tea">
+<div class="ghead"><small>Labrīt</small><h4>Mans rituāls</h4></div>
+<div class="glass gcups">
+<button class="gcup" type="button" aria-pressed="false" data-cup="am"><i class="sun"></i><span>Rīts</span></button>
+<button class="gcup" type="button" aria-pressed="false" data-cup="pm"><i class="moon"></i><span>Vakars</span></button>
+</div>
+<div class="glass gfeel">
+<small>Kā es jūtos</small>
+<div class="gchips" role="group" aria-label="Pašsajūta" id="feel">
+<button type="button" aria-pressed="false">mierīgi</button><button type="button" aria-pressed="false">enerģiski</button><button type="button" aria-pressed="false">nogurusi</button><button type="button" aria-pressed="false">trauksmaini</button>
+</div>
+</div>
+<div class="glass gpack">
+<div class="gpl"><small>Femini’tea paciņa</small><b id="left">vēl ≈ 18 dienas</b></div>
+<div class="bar"><i id="bar" style="width:40%"></i></div>
+<button type="button" class="glink" id="reorder">Pasūtīt vēlreiz →</button>
+</div>
+</div>
+
+<div class="tabp" id="t-cycle" hidden>
+<div class="ghead"><small>Tikai tev</small><h4>Mans cikls</h4></div>
+<div class="glass gring">
+<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="8"/><circle id="ring" cx="60" cy="60" r="50" fill="none" stroke="#7B5EA7" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="314" stroke-dashoffset="157"/></svg>
+<div class="gnum"><b id="cy-n">14</b><small>cikla diena</small></div>
+</div>
+<p class="gtxt" id="cy-sub">Cikla vidus. Nākamais aptuveni pēc 15 dienām.</p>
+<button class="gbtn" type="button" id="cy-start">Atzīmēt cikla sākumu</button>
+<p class="glock">Glabājas tikai šajā telefonā</p>
+</div>
+
+<div class="tabp" id="t-breath" hidden>
+<div class="ghead"><small>Pāris minūtes sev</small><h4>Elpošana</h4></div>
+<div class="gchips" role="group" aria-label="Prakse" id="br-pick">
+<button type="button" aria-pressed="true" data-p="4,4,4,4">Kvadrāts</button><button type="button" aria-pressed="false" data-p="4,7,8,0">4·7·8</button><button type="button" aria-pressed="false" data-p="4,0,6,0">Gara izelpa</button>
+</div>
+<div class="brw"><div class="brc" id="brc"></div><div class="brt"><b id="br-ph">Sākam?</b><span id="br-n"></span></div></div>
+<button class="gbtn" type="button" id="br-go">Sākt</button>
+</div>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+<div class="tabs glass" role="tablist" aria-label="Lietotnes sadaļas">
+<button type="button" role="tab" aria-selected="true" data-t="tea">Tēja</button>
+<button type="button" role="tab" aria-selected="false" data-t="cycle">Cikls</button>
+<button type="button" role="tab" aria-selected="false" data-t="breath">Elpošana</button>
+</div>
+</div>
+<div class="scr chat" id="v-bot" hidden>
+<div class="chat-h"><span class="av">E</span><div><b>EliSynTea</b><small>atgādinājumi</small></div></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="replies" id="replies"></div>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top:22px;display:flex;flex-direction:column;gap:12px">
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Sīkāk: kur dzīvo lietotne un kāpēc WhatsApp</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<div class="list">
+<div class="li"><span class="n">Ikona ekrānā</span><h3>Bez App Store, iesaku sākt ar šo</h3><p>Lietotne atveras ar saiti, EliSynTea ikonu telefona ekrānā pievieno 2 minūtēs. Ērti to izdarīt visiem kopā ceremonijā ar QR kodu.</p></div>
+<div class="li"><span class="n">App Store un Google Play</span><h3>Var vēlāk</h3><p>Izskatās ierastāk, bet Apple prasa 99 $ gadā, un katrs atjauninājums tiek pārbaudīts. Tam ir jēga, kad lietotni jau lieto.</p></div>
+<div class="li"><span class="n">WhatsApp</span><h3>Atgādinājumi, ja vajag</h3><p>WhatsApp bots var atgādināt par tasīti, par to, ka paciņa beidzas, un par tuvākajām ceremonijām. Cikla dati WhatsApp nenonāk.</p></div>
+
+</div>
+</div>
+</details>
+</div>
+</div>
+</section>
+
+
+
+<div class="wrap">
+<section class="block" id="plan">
+<div><span class="label">Kopsavilkums · plāns</span><h2>Soli pa solim, <span>sākot ar veikalu</span></h2></div>
+<div class="body">
+<div class="road">
+<div class="step"><span class="n">1. solis</span><h3>Veikals</h3><ul><li>sadaļas un līdz 20 produktiem, LV un EN</li><li>abonements, komplekti, ceremoniju lapa</li><li>apmaksa, piegāde, konts</li><li>produktu pārnešana, domēns elisyn.eu</li></ul><span class="time">≈ 6 nedēļas, ar labojumiem līdz 2 mēnešiem</span></div>
+<div class="step"><span class="n">2. solis</span><h3>Redzamība</h3><ul><li>Google un MI asistenti</li><li>profils Google Kartēs</li><li>lapa LinkedIn</li></ul><span class="time">kopā ar palaišanu</span></div>
+<div class="step key"><span class="n">3. solis · pēc izvēles</span><h3>Tējas pavadonis</h3><ul><li>tēja, cikls, elpošana</li><li>ikona telefona ekrānā</li><li>atgādinājumi WhatsApp pēc izvēles</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="block" id="price">
+<div><span class="label">Izmaksas</span><h2>Parastā cena <span>un cena jums</span></h2></div>
+<div class="body">
+<p class="plain">Sākotnēji es solīju izveidot jums veikalu bez maksas. Izvērtējot darbu, saprotu, ka tas aizņems ievērojamu laiku. Nesen nodevu lielu interneta veikalu: tur pozīciju bija nesalīdzināmi vairāk, jums to būs mazāk, bet visu noslīpēt līdz pilnībai tāpat vajag.</p>
+<p class="plain">Mana parastā cena par šādu projektu ir 2 700 €. Tā kā solīju bez maksas, bet savas stundas gribu vismaz daļēji segt, piedāvāju vienoties par 800 €. Man tas drīzāk ir hobija projekts. Saprotu, ka pēc «bez maksas» tā tomēr ir nauda, tāpēc, ja jums tas nav ērti, vienkārši pasakiet — pārrunāsim.</p>
+<table class="costs">
+<thead><tr><th>Daļa</th><th>Parastā cena</th><th>Jums</th></tr></thead>
+<tbody>
+<tr><td><b>Veikals</b><br><span style="color:var(--muted);font-size:13px">viss no saraksta «Ietilpst» zemāk</span></td><td style="color:var(--muted);text-decoration:line-through">2 700 €</td><td>800 €</td></tr>
+<tr><td><b>Tējas pavadonis</b> · pēc izvēles<br><span style="color:var(--muted);font-size:13px">lietotne: tēja, cikls, elpošana; atgādinājumi WhatsApp pēc izvēles</span></td><td style="color:var(--muted)">—</td><td>400 €</td></tr>
+</tbody>
+</table>
+<div class="scope">
+<div class="in"><span class="label">Ietilpst veikalā</span><ul>
+<li>Dizains zīmola stilā: jūsu logo, krāsas un fonti</li>
+<li>Sadaļas: viņai, viņam, rituāli un komplekti, atmosfēra, dāvanu kartes</li>
+<li>Līdz 20 produktiem: augšupielāde, foto, jūsu apraksti latviski un mans tulkojums angliski</li>
+<li>Apmaksa: Stripe (kartes, Apple Pay, Google Pay) un PayPal</li>
+<li>Piegāde: Latvijas Pasts un Unisend pakomāti, pa pasauli ar pastu</li>
+<li>Apmaksa ar rēķinu: rēķins automātiski pienāk e-pastā, arī uzņēmumiem</li>
+<li>Pircēja konts, izlase, atsauksmes, atlaižu kodi, filtri un meklēšana</li>
+<li>Paciņu abonements «Rituāls»</li>
+<li>Ceremoniju un meistarklašu lapa ar pieteikšanos</li>
+<li>Žurnāls (blogs) LV un EN</li>
+<li>Automātiskas vēstules: pasūtījums, abonements, ielūgumi</li>
+<li>Jūsu politikas, noteikumi un sīkdatņu josla vietnē</li>
+<li>Redzamība: Google un MI asistenti, profils Google Kartēs, lapa LinkedIn</li>
+<li>Produktu pārnešana, domēna elisyn.eu un hostinga pieslēgšana</li>
+<li>Apmācība tikšanās reizē un rakstiska instrukcija</li>
+</ul></div>
+<div class="out"><span class="label">Neietilpst</span><ul>
+<li>Teksti par produkta labumu</li>
+<li>Reklāma, sociālo tīklu un LinkedIn uzturēšana</li>
+<li>Hostinga un Stripe komisiju apmaksa</li>
+<li>Tējas pavadonis (atsevišķi, pēc izvēles)</li>
+</ul></div>
+</div>
+<div class="gift">
+<div class="key"><span class="label">Viss pieder jums</span><p>Vietne, domēns, hostings un maksājumu konti ir reģistrēti uz jūsu vārda. Ja kādreiz gribēsiet strādāt ar kādu citu, viss paliek jums.</p></div>
+<div><span class="label">Regulārie izdevumi</span><p>Būtībā tie ir divi. Hostings, piemēram, Latvijas uzņēmumā Area, ap 60–90 € gadā ar PVN. Un Stripe komisija par katru maksājumu, ES kartēm ap 1,5 % + 0,25 €. Domēns elisyn.eu jums jau ir.</p></div>
+</div>
+<details class="more">
+<summary><span aria-hidden="true" class="ic">+</span><span class="tx">Sīkāk: kas vajadzīgs no jums</span><span class="hint">atvērt</span></summary>
+<div class="more-body">
+<div class="list">
+<div class="li"><span class="n">Foto</span><h3>Produktu fotogrāfijas</h3><p>Daļa jau ir. Ieteikšu, kādu kadru trūkst un kādā formātā tos uzņemt.</p></div>
+<div class="li"><span class="n">Teksti</span><h3>Apraksti latviski</h3><p>Produktu aprakstus rakstāt jūs latviski, un es tos iztulkoju angliski.</p></div>
+<div class="li"><span class="n">Piekļuves</span><h3>Domēns, banka, pašreizējā vietne</h3><p>Lai pārnestu produktus un pieslēgtu Stripe.</p></div>
+
+</div>
+</div>
+</details>
+</div>
+</section>
+
+<section class="cta" id="contact">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="label" style="color:var(--soft)">Sagatavoja</span>
+<h2>Konstantīns Raugevičs</h2>
+<p>Erewhile Digital vadītājs. Vietnes, veikali un saturs zīmoliem Latvijā un ES.</p>
+<div><a class="btn" href="https://erewhile.digital/ru/" rel="noopener" style="background:var(--soft);color:var(--teal-deep)" target="_blank">erewhile.digital ↗</a></div>
+</div>
+<div class="contact">
+<div class="row"><span id="c-mail">web@erewhile.digital</span><button data-copy="c-mail" type="button">Kopēt</button></div>
+<div class="row"><span id="c-tel">+371 20 579 106</span><button data-copy="c-tel" type="button">Kopēt</button></div>
+<div class="row"><a href="https://www.linkedin.com/company/erewhile-digital/" rel="noopener" style="text-decoration:none" target="_blank">LinkedIn: Erewhile Digital ↗</a></div>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap">Erewhile Digital</div></footer>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
+    const t=$(b.dataset.copy).textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{const o=b.textContent;b.textContent='Nokopēts';setTimeout(()=>{b.textContent=o},1400)}).catch(()=>{});
+  }));
+  let tt;
+  function toast(m){const t=$('toast');t.textContent=m;clearTimeout(tt);if(m)tt=setTimeout(()=>{t.textContent=''},2600)}
+  function plural(n){return n%10===1&&n%100!==11?'diena':'dienas'}
+  function pluralDat(n){return n%10===1&&n%100!==11?'dienas':'dienām'}
+
+  /* чай */
+  const cups={am:false,pm:false};
+  function pack(){
+    const used=22+(cups.am?1:0)+(cups.pm?1:0), left=Math.round((60-used)/2);
+    $('left').textContent='vēl ≈ '+left+' '+plural(left);
+    $('bar').style.width=Math.round(used/60*100)+'%';
+  }
+  document.querySelectorAll('.gcup').forEach(b=>b.addEventListener('click',()=>{
+    const k=b.dataset.cup;cups[k]=!cups[k];b.setAttribute('aria-pressed',cups[k]);pack();
+    toast(cups[k]?(k==='am'?'Rīta tasīte atzīmēta':'Vakara tasīte atzīmēta'):'');
+  }));
+  document.querySelectorAll('#feel button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#feel button').forEach(x=>x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'));
+  }));
+  $('reorder').addEventListener('click',()=>toast('Veikalā atvērsies grozs ar Femini’tea'));
+  pack();
+
+  /* вкладки */
+  const notes={tea:'12. diena no 30',cycle:'privāti',breath:'2 minūtes'};
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+    ['tea','cycle','breath'].forEach(t=>{$('t-'+t).hidden=t!==b.dataset.t});
+    $('tab-note').textContent=notes[b.dataset.t];
+    if(b.dataset.t!=='breath')stopBr();
+  }));
+
+  /* цикл */
+  let cday=14;const CL=28;
+  function drawCy(){
+    $('cy-n').textContent=cday;
+    $('ring').setAttribute('stroke-dashoffset',String(314-314*cday/CL));
+    const ph=cday<=5?'Menstruācija':(cday>=13&&cday<=15?'Cikla vidus':(cday<13?'Cikla pirmā puse':'Cikla otrā puse'));
+    const n=CL-cday+1;
+    $('cy-sub').textContent=ph+'. Nākamais aptuveni pēc '+n+' '+pluralDat(n)+'.';
+  }
+  $('cy-start').addEventListener('click',()=>{cday=1;drawCy();toast('Atzīmēts. Dati paliek šajā telefonā')});
+  drawCy();
+
+  /* дыхание */
+  let pat=[4,4,4,4],brT=null,step=0,left=0;const NAMES=['Ieelpa','Pauze','Izelpa','Pauze'];
+  const brc=$('brc');
+  function phase(){
+    let g=0;while(pat[step]===0&&g<4){step=(step+1)%4;g++}
+    left=pat[step];$('br-ph').textContent=NAMES[step];$('br-n').textContent=left;
+    brc.style.transitionDuration=pat[step]+'s';
+    if(step===0)brc.style.transform='scale(1.25)';else if(step===2)brc.style.transform='scale(.62)';
+  }
+  function tick(){left--;if(left<=0){step=(step+1)%4;phase()}else $('br-n').textContent=left}
+  function stopBr(){clearInterval(brT);brT=null;$('br-go').textContent='Sākt';$('br-ph').textContent='Sākam?';$('br-n').textContent='';brc.style.transitionDuration='1s';brc.style.transform='scale(.62)'}
+  $('br-go').addEventListener('click',()=>{if(brT){stopBr();return}step=0;phase();brT=setInterval(tick,1000);$('br-go').textContent='Apturēt'});
+  document.querySelectorAll('#br-pick button').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('#br-pick button').forEach(x=>x.setAttribute('aria-pressed',x===c));
+    pat=c.dataset.p.split(',').map(Number);if(brT)stopBr();
+  }));
+
+  /* переключатель приложение / WhatsApp */
+  document.querySelectorAll('.pv button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.pv button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $('v-bot').hidden=b.dataset.v!=='bot';$('v-pwa').hidden=b.dataset.v!=='pwa';
+    if(b.dataset.v!=='pwa')stopBr();
+  }));
+
+  /* WhatsApp-напоминания */
+  const msgs=$('msgs'),rep=$('replies');
+  const FLOW={
+    s0:{bot:['Labrīt! Laiks rīta Femini’tea tasītei 🌿'],r:[['Izdzēru ✓','s1'],['Atgādini pēc stundas','s0b']]},
+    s0b:{bot:['Labi, atgādināšu 9:15.'],r:[['Jau izdzēru ✓','s1']]},
+    s1:{bot:['Lieliski, atzīmēju lietotnē. Jauku dienu!'],r:[['Paldies','s3']]},
+    s3:{t:'25. diena',bot:['Paciņā palicis apmēram 5 dienām. Pasūtīt jaunu? Tev atlaides kods RITUAL10'],r:[['Atvērt veikalu','s4'],['Pagaidām nē','s5']]},
+    s4:{bot:['Atveru grozu ar Femini’tea un atlaides kodu.','Bet sestdien Rīgā notiek ceremonija, palikušas 4 vietas. Pierakstīt tevi?'],r:[['Pierakstīties','s6'],['Citreiz','s5']]},
+    s5:{bot:['Labi! Vakarā atgādināšu par vakara tasīti.'],r:[['Sākt no jauna','reset']]},
+    s6:{bot:['Gatavs, tu esi pierakstīta. Atgādināšu dienu pirms ceremonijas.'],r:[['Sākt no jauna','reset']]}
+  };
+  let mi=0;
+  function add(text,me){const d=document.createElement('div');d.className='bub'+(me?' me':'');d.textContent=text;const sm=document.createElement('small');sm.textContent='8:'+String(10+(mi++%40));d.appendChild(sm);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+  function go(k){
+    if(k==='reset'){msgs.innerHTML='';k='s0'}
+    const st=FLOW[k];rep.innerHTML='';
+    if(st.t){const n=document.createElement('div');n.className='mini-note';n.textContent='· '+st.t+' ·';msgs.appendChild(n)}
+    st.bot.forEach(t=>add(t,false));
+    st.r.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='rb';b.textContent=r[0];b.addEventListener('click',()=>{add(r[0],true);go(r[1])});rep.appendChild(b)});
+  }
+  go('s0');
+}
+</script>
+
+</body></html>
