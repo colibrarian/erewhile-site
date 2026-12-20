@@ -91,10 +91,10 @@ window.BRIEFS = {
     ],
   },
 
-  /* Client promotion brief. Russian only, opened by link: /brief/?type=promo.
+  /* Client promotion brief. Russian only, opened by link: /brief/?type=2458.
      hidden: not shown in the type picker. ui: page texts; gate texts stay neutral, with no client details
      before the code is entered. client: the name the emailed brief is filed under (no contacts section). */
-  promo: (function(){
+  '2458': (function(){
     var R = function(s){ return [s, s, s]; };
     var O = function(list){ return list.map(R); };
     return {
@@ -209,9 +209,9 @@ window.BRIEFS = {
     };
   })(),
 
-  /* Second client promotion brief (massage therapist, Riga). Latvian and Russian, opened by link: /brief/?type=promo2.
+  /* Second client promotion brief (massage therapist, Riga). Latvian and Russian, opened by link: /brief/?type=2459.
      langs: only these languages in the switcher, the first is the default. Gate texts stay neutral. */
-  promo2: (function(){
+  '2459': (function(){
     var L = function(lv, ru){ return [lv, lv, ru]; };
     var O = function(list){ return list.map(function(p){ return L(p[0], p[1]); }); };
     return {
@@ -289,11 +289,15 @@ window.BRIEFS = {
           { id: 'fears', type: 'textarea', l: L('Kas jūs visvairāk mulsina maksas reklāmā?', 'Что вас больше всего смущает в идее платного продвижения?') },
         ]},
         { t: L('Saturs un uzticēšanās', 'Контент и доверие'), q: [
-          { id: 'video', type: 'radio', l: L('Vai esat gatavs ierakstīt īsus video, kur pats stāstāt vai rādāt vingrinājumus?', 'Готовы ли вы записывать короткие видео, где сами рассказываете или показываете упражнения?'),
+          { id: 'content_now', type: 'textarea', l: L('Kādu saturu jūs jau veidojat un kur to publicējat?', 'Какой контент вы уже делаете и где его публикуете?'),
+            h: L('Piemēram: video, ieraksti, stāsti. Latviešu, krievu valodā vai abās.', 'Например: видео, посты, сторис. На латышском, на русском или на обоих.') },
+          { id: 'content_who', type: 'radio', other: true, l: L('Kas tagad filmē jūsu video?', 'Кто сейчас снимает ваши видео?'),
+            o: O([['Filmēju pats', 'Снимаю сам'], ['Palīdz paziņa vai kolēģis', 'Помогает знакомый или коллега'], ['Video vēl nav', 'Видео пока нет']]) },
+          { id: 'filming', type: 'radio', other: true, l: L('Kā jums būtu ērtāk veidot video turpmāk?', 'Как вам удобнее снимать видео дальше?'),
             h: L('Video, kur speciālists runā pats, rada visvairāk uzticības: cilvēks jau iepriekš redz, pie kā viņš nāks.', 'Видео, где специалист говорит сам, вызывают больше всего доверия: человек заранее видит, к кому идёт.'),
-            o: O([['Jā', 'Да'], ['Jā, ja palīdzēsiet ar scenāriju', 'Да, если поможете со сценарием'], ['Drīzāk nē', 'Скорее нет'], ['Pārrunāsim', 'Обсудим']]) },
-          { id: 'filming', type: 'radio', other: true, l: L('Kas varētu filmēt šādus video?', 'Кто мог бы снимать такие видео?'),
-            o: O([['Ir cilvēks, kas var filmēt', 'Есть человек, который может снимать'], ['Varu filmēt pats ar telefonu', 'Могу снимать сам на телефон'], ['Vajadzīga palīdzība ar filmēšanu', 'Нужна помощь со съёмкой']]) },
+            o: O([['Filmēšu pats, ja būs skaidra instrukcija', 'Буду снимать сам, если будет понятная инструкция'], ['Ir cilvēks, kas var periodiski atnākt un filmēt', 'Есть человек, который может периодически приходить и снимать'], ['Kombinēti: pats un ar palīgu', 'Комбинированно: сам и с помощником']]) },
+          { id: 'guide', type: 'radio', l: L('Vai jums noderētu īss ceļvedis: kā filmēt sevi ar telefonu, kā runāt kamerā, par ko stāstīt?', 'Пригодился бы вам короткий гайд: как снимать себя на телефон, как держаться в кадре, о чём рассказывать?'),
+            o: O([['Jā', 'Да'], ['Nē, man jau sanāk', 'Нет, у меня уже получается'], ['Pārrunāsim', 'Обсудим']]) },
           { id: 'materials', type: 'check', l: L('Kas no šī jums ir vai ko esat gatavs dot?', 'Что из этого у вас есть или вы готовы дать?'),
             o: O([['Diplomi un sertifikāti', 'Дипломы и сертификаты'], ['Profesionālas fotogrāfijas', 'Профессиональные фото'], ['Kabineta foto', 'Фото кабинета'], ['Klientu atsauksmes', 'Отзывы клиентов']]) },
           { id: 'questions', type: 'textarea', l: L('Kādus jautājumus klienti jums uzdod visbiežāk?', 'Какие вопросы клиенты задают вам чаще всего?'), h: L('No tiem sanāk labākās tēmas rakstiem.', 'Из них получаются лучшие темы для статей.') },
